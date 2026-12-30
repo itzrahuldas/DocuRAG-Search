@@ -2,17 +2,20 @@
 
 Documents live in memory only: at most MAX_DOCUMENTS, the oldest is dropped first. There is no login. An ID
 is a random number that nobody can guess, but anyone who reaches the server can upload and spend your Groq
-quota. Keep it on your own computer, or put a login in front of it.
+quota. Keep it on your own computer, or put a login in front of it. Answers are plain text from a language
+model: don't show them as HTML or Markdown without removing links and pictures.
 """
 
+import logging
 import uuid
 from collections import OrderedDict
 from threading import Lock
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse
 from groq import GroqError
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from src import models
 from src.chain import ask_question
@@ -25,6 +28,18 @@ MAX_BYTES = 50 * 1024 * 1024
 app = FastAPI(title="DocuRAG-Search", description="Upload a PDF, ask questions, get answers with page numbers.")
 documents: OrderedDict[str, DocumentIndex] = OrderedDict()
 lock = Lock()
+
+
+@app.middleware("http")
+async def refuse_large_uploads(request: Request, call_next):
+    """Look at the announced size first. Otherwise the whole file is read before anyone can say no."""
+    if request.method == "POST":
+        size = request.headers.get("content-length", "")
+        if not size.isdigit():
+            return JSONResponse({"detail": "Send a Content-Length."}, 411)
+        if int(size) > MAX_BYTES + 10_000:  # the form around the file needs a few bytes too
+            return JSONResponse({"detail": "The file is larger than 50 MB."}, 413)
+    return await call_next(request)
 
 
 class Document(BaseModel):
@@ -40,7 +55,7 @@ class Message(BaseModel):
 
 
 class Question(BaseModel):
-    question: str = Field(min_length=1, max_length=2_000)
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2_000)]
     history: list[Message] = Field(default=[], max_length=50, description="Earlier messages of this conversation")
 
 
@@ -105,8 +120,9 @@ def ask(
     history = [message.model_dump() for message in question.history]
     try:
         result = ask_question(index, question.question, history, model=model)
-    except GroqError as error:
-        raise HTTPException(502, "The language model did not answer. Try again in a minute.") from error
+    except (GroqError, models.NoAnswer) as error:
+        logging.getLogger("docurag").exception("The question failed")
+        raise HTTPException(502, models.explain(error)) from error
     sources = [Source(page=source.metadata["page"], text=source.page_content) for source in result["sources"]]
     return Answer(answer=result["answer"], pages=result["pages"], cited=result["cited"], sources=sources)
 

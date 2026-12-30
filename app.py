@@ -1,5 +1,7 @@
 """Chat with a PDF. Run: streamlit run app.py"""
 
+import logging
+
 import streamlit as st
 
 from src import models
@@ -22,9 +24,18 @@ def load_document(uploaded_file) -> None:
     st.session_state.messages = []
 
 
+def without_links(text: str) -> str:
+    """Switch off Markdown links and pictures.
+
+    A browser loads a picture on its own. Text hidden in a PDF could make the model write a picture address
+    that carries parts of the chat to a stranger.
+    """
+    return text.replace("[", "\\[")
+
+
 def show(message: dict) -> None:
     with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+        st.markdown(without_links(message["content"]))
         if message.get("sources"):
             pages = ", ".join(map(str, message["pages"]))
             st.caption(f"Source: page {pages}" if message["cited"] else f"The answer names no page. Searched: page {pages}")
@@ -68,7 +79,8 @@ def main() -> None:
             with st.spinner("Searching and answering..."):
                 result = ask_question(st.session_state.index, question, st.session_state.messages)
         except Exception as error:  # the chat must survive a failed call, for example a rate limit
-            st.error(f"No answer: {error}")
+            logging.getLogger("docurag").exception("The question failed")
+            st.error(models.explain(error))
             return
         answered = {"role": "assistant", "content": result["answer"]}
         answered |= {name: result[name] for name in ("sources", "pages", "cited")}

@@ -37,6 +37,27 @@ def test_hybrid_search_finds_an_exact_code_that_the_vectors_miss():
     assert 30 in found["hybrid"] and 30 not in found["vector"]
 
 
+@pytest.mark.parametrize(
+    ("text", "query"),
+    [
+        ("COVID-19 rules", "covid"),
+        ("The rate is 0.30 euros", "0.30"),
+        ("Read-only access", "read-only"),
+        ("यात्रा नीति", "यात्रा"),
+    ],
+)
+def test_the_word_search_finds_words_with_parts_and_in_hindi(text, query):
+    index = DocumentIndex([chunk("Something else 30", 1), chunk(text, 2)], WordEmbeddings())
+    assert index._by_words(query, 1) == [1]
+
+
+def test_words_that_are_everywhere_do_not_count():
+    """Otherwise a chunk with many small words beats the one with the rare word."""
+    chunks = [chunk(f"the so that we can the so that {n}", n) for n in range(1, 9)] + [chunk("the pump", 9)]
+    index = DocumentIndex(chunks, WordEmbeddings())
+    assert index._by_words("so that we can see the pump", 5) == [8]
+
+
 def test_the_reranker_decides_the_final_order():
     index = DocumentIndex([chunk(f"part {n}", n) for n in range(1, 9)], WordEmbeddings(), ReverseReranker())
     assert [found.metadata["page"] for found in index.search("part", "rerank", k=3)] == [8, 7, 6]

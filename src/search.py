@@ -12,11 +12,11 @@ import faiss
 import numpy as np
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
-from rank_bm25 import BM25Okapi
+from rank_bm25 import BM25Plus
 
 from . import models
 
-MODES = ("vector", "hybrid", "rerank")
+MODES = models.SEARCH_MODES
 CANDIDATES = 20
 
 
@@ -26,7 +26,9 @@ class DocumentIndex:
     def __init__(self, chunks: list[Document], embeddings: Embeddings | None = None, reranker=None):
         self.chunks = chunks
         self._reranker = reranker
-        self._words = BM25Okapi([_words(chunk.page_content) for chunk in chunks])
+        words = [_words(chunk.page_content) for chunk in chunks]
+        self._words = BM25Plus(words)
+        self._vocabulary = [set(chunk_words) for chunk_words in words]
         self._embeddings = embeddings or models.get_embeddings_model()
         vectors = _normalised(self._embeddings.embed_documents([chunk.page_content for chunk in chunks]))
         self._vectors = faiss.IndexFlatIP(vectors.shape[1])  # exact search: one document has few chunks
@@ -48,9 +50,12 @@ class DocumentIndex:
         return numbers[0].tolist()
 
     def _by_words(self, query: str, k: int) -> list[int]:
-        scores = self._words.get_scores(_words(query))
-        best = sorted(range(len(scores)), key=lambda number: -scores[number])[:k]
-        return [number for number in best if scores[number] > 0]
+        chunks_with = {word: sum(word in vocabulary for vocabulary in self._vocabulary) for word in _words(query)}
+        # A word in more than half of the chunks, like "the", says nothing about the content.
+        words = [word for word, count in chunks_with.items() if 0 < count <= len(self.chunks) / 2]
+        scores = self._words.get_scores(words)
+        shared = [number for number, vocabulary in enumerate(self._vocabulary) if vocabulary.intersection(words)]
+        return sorted(shared, key=lambda number: -scores[number])[:k]
 
     def _reranked(self, query: str, numbers: list[int]) -> list[int]:
         reranker = self._reranker or models.get_reranker()
@@ -74,5 +79,14 @@ def _normalised(vectors: list[list[float]]) -> np.ndarray:
     return array
 
 
+_LETTER = r"[\w\u0900-\u0963\u0966-\u0dff]"  # \w leaves out the vowel signs of Hindi and other Indian scripts
+_WORD = re.compile(rf"{_LETTER}+(?:[-.]{_LETTER}+)*")
+
+
 def _words(text: str) -> list[str]:
-    return re.findall(r"\w+(?:-\w+)*", text.lower())
+    """Lower-case words. "covid-19" and "0.30" count as a whole and in parts."""
+    words = []
+    for word in _WORD.findall(text.lower()):
+        parts = re.split(r"[-.]", word)
+        words += [word, *parts] if len(parts) > 1 else [word]
+    return words

@@ -2,7 +2,9 @@
 
 import os
 from functools import lru_cache
+from threading import Lock
 
+import groq
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -13,8 +15,27 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
 
+SEARCH_MODES = ("vector", "hybrid", "rerank")
+_loading = Lock()  # two first uploads at the same time must not load a model twice
+
+
 class MissingKey(RuntimeError):
     pass
+
+
+class NoAnswer(RuntimeError):
+    pass
+
+
+def explain(error: Exception) -> str:
+    """A message for the user. The original one can hold details of the Groq account."""
+    if isinstance(error, groq.RateLimitError):
+        return "The limit of your Groq account is reached. Wait a minute and ask again."
+    if isinstance(error, (groq.AuthenticationError, groq.PermissionDeniedError)):
+        return "Groq does not accept the key in GROQ_API_KEY."
+    if isinstance(error, groq.NotFoundError):
+        return "Groq does not know the model in GROQ_MODEL. See https://console.groq.com/docs/models"
+    return "The language model did not answer. Try again in a minute."
 
 
 def chat_model_name() -> str:
@@ -22,7 +43,10 @@ def chat_model_name() -> str:
 
 
 def search_mode() -> str:
-    return os.getenv("SEARCH_MODE") or DEFAULT_SEARCH_MODE
+    mode = os.getenv("SEARCH_MODE", "").strip().lower() or DEFAULT_SEARCH_MODE
+    if mode not in SEARCH_MODES:
+        raise ValueError(f"SEARCH_MODE is '{mode}'. Use one of: {', '.join(SEARCH_MODES)}")
+    return mode
 
 
 def has_key() -> bool:
@@ -38,17 +62,27 @@ def get_chat_model():
     return ChatGroq(model=chat_model_name(), temperature=0, api_key=os.environ["GROQ_API_KEY"], timeout=20, max_retries=1)
 
 
-@lru_cache(maxsize=1)
 def get_embeddings_model():
     """Runs on this computer. The first call downloads the model (90 MB)."""
+    with _loading:
+        return _load_embeddings_model()
+
+
+def get_reranker():
+    """Reads question and text together. Slower than vectors, so it only sorts the best candidates."""
+    with _loading:
+        return _load_reranker()
+
+
+@lru_cache(maxsize=1)
+def _load_embeddings_model():
     from langchain_huggingface import HuggingFaceEmbeddings
 
     return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
 
 
 @lru_cache(maxsize=1)
-def get_reranker():
-    """Reads question and text together. Slower than vectors, so it only sorts the best candidates."""
+def _load_reranker():
     from sentence_transformers import CrossEncoder
 
     return CrossEncoder(RERANK_MODEL)

@@ -7,3 +7,4 @@ font = "sans serif"
 
 [server]
 maxUploadSize = 50
+address = "localhost"  # there is no login, so only this computer may open the chat
