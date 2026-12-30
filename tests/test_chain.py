@@ -136,9 +136,9 @@ def test_the_search_mode_comes_from_the_environment(index, monkeypatch):
     used = []
     index.search = lambda query, mode, k: used.append(mode) or index.chunks[:1]
     ask_question(index, "x", model=FakeModel("y"))
-    monkeypatch.setenv("SEARCH_MODE", "rerank")
+    monkeypatch.setenv("SEARCH_MODE", "vector")
     ask_question(index, "x", model=FakeModel("y"))
-    assert used == [models.DEFAULT_SEARCH_MODE, "rerank"]
+    assert used == ["rerank", "vector"]
 
 
 def test_the_search_mode_is_checked_before_the_model_is_called(index, monkeypatch):

@@ -33,6 +33,13 @@ class WordEmbeddings(Embeddings):
         return [self.embed_query(text) for text in texts]
 
 
+class WordReranker:
+    """The more words of the question a text holds, the better."""
+
+    def predict(self, pairs):
+        return [len(set(re.findall(r"\w+", query.lower())) & set(re.findall(r"\w+", text.lower()))) for query, text in pairs]
+
+
 class FakeModel:
     """Gives the prepared answers in order and remembers every prompt."""
 
@@ -64,6 +71,7 @@ def handbook() -> bytes:
 def no_real_models(monkeypatch):
     """No test may call Groq or download a model."""
     monkeypatch.setattr("src.models.get_embeddings_model", WordEmbeddings)
+    monkeypatch.setattr("src.models.get_reranker", WordReranker)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.delenv("GROQ_MODEL", raising=False)
     monkeypatch.delenv("SEARCH_MODE", raising=False)

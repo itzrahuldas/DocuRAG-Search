@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DEFAULT_CHAT_MODEL = "openai/gpt-oss-120b"  # list of current models: https://console.groq.com/docs/models
-DEFAULT_SEARCH_MODE = "vector"
+DEFAULT_SEARCH_MODE = "rerank"  # found the most answers, see evals/public.py
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 

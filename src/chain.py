@@ -23,9 +23,9 @@ Reply with the question only. If it is already complete, repeat it unchanged."""
 
 
 def ask_question(
-    index: DocumentIndex, question: str, history: list[dict] | None = None, model=None, mode: str | None = None, k: int = 4
+    index: DocumentIndex, question: str, history: list[dict] | None = None, model=None, mode: str | None = None, k: int = 8
 ) -> dict:
-    """Returns the answer, its page numbers and the chunks of these pages.
+    """Returns the answer, its page numbers, the chunks of these pages and all chunks that the model got ("searched").
 
     The pages are those that the model names, as long as it really got them (then "cited" is true).
     If it names none, all pages that were searched are listed.
@@ -41,7 +41,7 @@ def ask_question(
         rewritten = model.invoke([SystemMessage(REWRITE_PROMPT), *earlier, HumanMessage(question)])
         query = _text(rewritten) or question
 
-    sources = index.search(query, mode, k=k)
+    sources = searched = index.search(query, mode, k=k)
     last = HumanMessage(f"{_excerpts(sources)}\n\nQuestion: {question}")
     answer = _text(model.invoke([SystemMessage(ANSWER_PROMPT), *earlier, last]))
     if not answer:
@@ -58,6 +58,7 @@ def ask_question(
         "sources": sources,
         "pages": sorted(cited or found),
         "cited": bool(cited),
+        "searched": searched,
         "search_query": query,
     }
 

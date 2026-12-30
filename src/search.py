@@ -34,7 +34,7 @@ class DocumentIndex:
         self._vectors = faiss.IndexFlatIP(vectors.shape[1])  # exact search: one document has few chunks
         self._vectors.add(vectors)
 
-    def search(self, query: str, mode: str = "vector", k: int = 4) -> list[Document]:
+    def search(self, query: str, mode: str = models.DEFAULT_SEARCH_MODE, k: int = 8) -> list[Document]:
         if mode not in MODES:
             raise ValueError(f"Unknown search mode '{mode}'. Use one of: {', '.join(MODES)}")
         if mode == "vector":
