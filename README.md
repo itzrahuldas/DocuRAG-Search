@@ -1,96 +1,101 @@
-# 📄 DocuRAG-Search
+# DocuRAG-Search
 
-> **Ask questions to your PDFs** — Powered by RAG (Retrieval-Augmented Generation)
+[![CI](https://github.com/itzrahuldas/DocuRAG-Search/actions/workflows/ci.yml/badge.svg)](https://github.com/itzrahuldas/DocuRAG-Search/actions/workflows/ci.yml)
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://langchain.com)
-[![FAISS](https://img.shields.io/badge/FAISS-0467DF?style=for-the-badge&logo=meta&logoColor=white)](https://github.com/facebookresearch/faiss)
+Ask questions about a PDF and get short answers that name the page they come from.
 
----
+It works in two ways: as a chat in the browser (Streamlit) and as an HTTP API (FastAPI). The search runs on your computer. Only the question, the earlier messages and the passages that were found go to a language model at [Groq](https://groq.com).
 
-![DocuRAG-Search Demo](assets/demo.png)
+## What it does
 
----
+- **Names the page.** The model must name a page for each fact. The app shows only pages that the model really received, so an invented page number never appears as a source.
+- **Says when it doesn't know.** If the passages don't hold the answer, it says so and shows no pages.
+- **Understands follow-ups.** "And in a hotel?" is first turned into a full question, then searched.
+- **Keeps documents apart.** Each session has its own index in memory. Nothing is saved, and nobody else can ask about your file.
 
-## 🚀 What is DocuRAG-Search?
+## How it works
 
-DocuRAG-Search is an intelligent document Q&A system that lets you upload PDFs and ask natural language questions about their content. It uses:
+```
+PDF → text per page → chunks with page numbers → search index (in memory)
+                                                        ↓
+question + earlier messages → full question → the 4 best chunks → Groq → answer with pages
+```
 
-- **LangChain** for orchestrating the RAG pipeline
-- **FAISS** for fast vector similarity search
-- **HuggingFace Embeddings** (local, free) for text-to-vector conversion
-- **Groq** (free API) for blazing-fast LLM inference
-- **Streamlit** for a beautiful, interactive UI
+The search has three modes, set with `SEARCH_MODE`:
 
-## ✨ Features
+| Mode | How it searches |
+|---|---|
+| `vector` (default) | Finds passages with a similar meaning, with the MiniLM model and FAISS |
+| `hybrid` | Adds a word search (BM25), which finds codes and names, and merges both by rank |
+| `rerank` | Takes the best 20 of the hybrid search and lets a second model sort them |
 
-- 📤 **PDF Upload** — Drag & drop or browse to upload PDF documents
-- 🔍 **Smart Chunking** — Automatically splits documents for optimal retrieval
-- ⚡ **Fast Search** — FAISS-powered vector similarity search
-- 💬 **Chat Interface** — Conversational Q&A with your documents
-- 📑 **Source References** — See exactly which pages answered your question
-- 💾 **Persistent Storage** — Vector store persists between sessions
+## Comparison of the searches
 
-## 🛠️ Quick Start
+`python -m evals.evaluate run` asks 16 questions about an invented 8-page handbook and checks whether the right page is found:
 
-### Prerequisites
-- Python 3.10+
-- Free [Groq API Key](https://console.groq.com)
+| Search | Right page first | Right page in the top 4 | Mean reciprocal rank | Median time |
+|---|---:|---:|---:|---:|
+| vector | 75% | 100% | 0.88 | 10 ms |
+| hybrid | 94% | 100% | 0.95 | 11 ms |
+| rerank | 100% | 100% | 1.00 | 212 ms |
 
-### Installation
+This set is small and was written for this project. It protects against mistakes, and CI runs it on every change, but it can't show which search is best. A comparison on public documents with 50 questions is the next step.
 
-```bash
-# Clone the repository
+## Run it
+
+You need Python 3.11 and a free [Groq key](https://console.groq.com/keys).
+
+```
 git clone https://github.com/itzrahuldas/DocuRAG-Search.git
 cd DocuRAG-Search
-
-# Create virtual environment
-python -m venv venv
-venv\Scripts\activate  # Windows
-# source venv/bin/activate  # macOS/Linux
-
-# Install dependencies
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-
-# Set up environment variables
 copy .env.example .env
-# Edit .env and add your GROQ_API_KEY
 ```
 
-### Run
+On macOS or Linux use `source .venv/bin/activate` and `cp .env.example .env`. Then put your key into `.env`.
 
-```bash
-streamlit run app.py
-```
+**Chat:** `streamlit run app.py`, then open http://localhost:8501. The first upload downloads the search model (90 MB).
 
-Open `http://localhost:8501` in your browser 🎉
-
-## 📁 Project Structure
+**API:** `uvicorn api:app`, then open http://localhost:8000/docs to try it. Or from the command line:
 
 ```
-DocuRAG-Search/
-├── src/
-│   ├── ingestion.py      # PDF loading & text chunking
-│   ├── embeddings.py     # HuggingFace embeddings & FAISS indexing
-│   └── chain.py          # LangChain RAG chain with Groq LLM
-├── app.py                # Streamlit UI
-├── requirements.txt      # Dependencies
-└── .env.example          # Environment template
+curl -F "file=@handbook.pdf" http://localhost:8000/documents
+curl -H "Content-Type: application/json" -d "{\"question\": \"How many days of leave do I get?\"}" http://localhost:8000/documents/DOCUMENT_ID/questions
 ```
 
-## 🧠 How It Works
+| Setting in `.env` | Meaning | Default |
+|---|---|---|
+| `GROQ_API_KEY` | your key | none |
+| `GROQ_MODEL` | any [current Groq model](https://console.groq.com/docs/models) | `openai/gpt-oss-120b` |
+| `SEARCH_MODE` | `vector`, `hybrid` or `rerank` | `vector` |
+
+## Tests
 
 ```
-PDF Upload → Text Extraction → Chunking → Embedding → FAISS Index
-                                                          ↓
-User Question → Query Embedding → Similarity Search → Context + LLM → Answer
+pip install -r requirements-dev.txt
+pytest
+python -m evals.evaluate check
 ```
 
-## 📜 License
+The tests use a fake language model, so they need no key and no network. The second command needs no key either, but it downloads two small models.
 
-MIT License — see [LICENSE](LICENSE) for details.
+## What is in the repo
 
----
+- `app.py`: the chat
+- `api.py`: the HTTP API
+- `src/ingestion.py`: from PDF to chunks with page numbers
+- `src/search.py`: the three searches
+- `src/chain.py`: the prompts, the follow-up questions and the page numbers
+- `src/models.py`: the models and their settings
+- `evals/`: the comparison of the searches
+- `tests/`: tests for all of it
 
-**Built with ❤️ by [Rahul Das](https://github.com/itzrahuldas)**
+## Limits
+
+- PDFs need real text. Scanned pages would need text recognition first.
+- Tables and pictures are read as plain text or not at all.
+- An answer that needs facts from many pages can miss some, because the model sees only 4 passages.
+- The API has no login. Keep it on your own computer, or put a login in front of it.
+- Your question and the found passages are sent to Groq. Don't use it for documents that must not leave your computer.
