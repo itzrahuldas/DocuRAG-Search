@@ -77,8 +77,12 @@ def load_documents() -> dict[str, bytes]:
 
 
 def read_questions(name: str = "questions") -> list[dict]:
+    """"evidence" maps every page that holds the answer to the phrases that give it."""
     lines = (FOLDER / "public" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
-    return [json.loads(line) for line in lines]
+    questions = [json.loads(line) for line in lines]
+    for question in questions:
+        question["evidence"] = {int(page): phrases for page, phrases in question.get("evidence", {}).items()}
+    return questions
 
 
 def plain(text: str) -> str:
@@ -90,21 +94,24 @@ def verify(documents: dict[str, bytes], questions: list[dict]) -> list[str]:
     """Every page that counts as right must hold the text that answers the question."""
     pages = {name: [plain(text) for text in read_pages(data)] for name, data in documents.items()}
     return [
-        f"{question['id']}: '{text}' is not on page {page}"
+        f"{question['id']}: '{phrase}' is not on page {page}"
         for question in questions
-        for page, text in zip(question["pages"], question["evidence"], strict=True)
-        if plain(text) not in pages[question["document"]][page - 1]
+        for page, phrases in question["evidence"].items()
+        for phrase in phrases
+        if plain(phrase) not in pages[question["document"]][page - 1]
     ]
 
 
 def judge(question: dict, chunks: list, passages: int) -> dict:
     """Where the first right page is, and whether the answer is in the passages that the model gets."""
-    evidence = dict(zip(question["pages"], map(plain, question["evidence"]), strict=True))
+    evidence = question["evidence"]
     pages = [chunk.metadata["page"] for chunk in chunks]
     return {
         "position": next((position for position, page in enumerate(pages, start=1) if page in evidence), None),
         "answered": any(
-            evidence.get(chunk.metadata["page"], "\0") in plain(chunk.page_content) for chunk in chunks[:passages]
+            plain(phrase) in plain(chunk.page_content)
+            for chunk in chunks[:passages]
+            for phrase in evidence.get(chunk.metadata["page"], [])
         ),
     }
 

@@ -2,15 +2,14 @@
   "500": {
     "vector": {
       "right_page_first": 33,
-      "answer_in_passages": 40,
-      "mean_reciprocal_rank": 0.746,
+      "answer_in_passages": 41,
+      "mean_reciprocal_rank": 0.739,
       "median_ms": 10.5,
       "missed": [
         "a01",
-        "a05",
         "a06",
         "a11",
-        "z03",
+        "a14",
         "z05",
         "z10",
         "z17",
@@ -21,11 +20,11 @@
     "hybrid": {
       "right_page_first": 31,
       "answer_in_passages": 45,
-      "mean_reciprocal_rank": 0.735,
-      "median_ms": 13.2,
+      "mean_reciprocal_rank": 0.732,
+      "median_ms": 13.0,
       "missed": [
         "a04",
-        "a05",
+        "a14",
         "z05",
         "z17",
         "u10"
@@ -33,25 +32,27 @@
     },
     "rerank": {
       "right_page_first": 39,
-      "answer_in_passages": 48,
-      "mean_reciprocal_rank": 0.877,
-      "median_ms": 359.2,
+      "answer_in_passages": 47,
+      "mean_reciprocal_rank": 0.869,
+      "median_ms": 353.2,
       "missed": [
         "a05",
+        "a14",
         "z17"
       ]
     }
   },
   "1000": {
     "vector": {
-      "right_page_first": 32,
-      "answer_in_passages": 40,
-      "mean_reciprocal_rank": 0.747,
-      "median_ms": 10.2,
+      "right_page_first": 31,
+      "answer_in_passages": 39,
+      "mean_reciprocal_rank": 0.731,
+      "median_ms": 10.4,
       "missed": [
         "a01",
         "a04",
         "a06",
+        "a14",
         "z05",
         "z11",
         "z17",
@@ -63,27 +64,28 @@
     },
     "hybrid": {
       "right_page_first": 35,
-      "answer_in_passages": 44,
-      "mean_reciprocal_rank": 0.793,
-      "median_ms": 12.2,
+      "answer_in_passages": 43,
+      "mean_reciprocal_rank": 0.785,
+      "median_ms": 12.4,
       "missed": [
         "a01",
         "a04",
         "a06",
+        "a14",
         "a15",
         "z17",
         "u10"
       ]
     },
     "rerank": {
-      "right_page_first": 39,
+      "right_page_first": 40,
       "answer_in_passages": 45,
-      "mean_reciprocal_rank": 0.859,
-      "median_ms": 636.6,
+      "mean_reciprocal_rank": 0.867,
+      "median_ms": 622.4,
       "missed": [
         "a03",
-        "a04",
         "a05",
+        "a14",
         "z17",
         "u10"
       ]
@@ -92,9 +94,9 @@
   "2000": {
     "vector": {
       "right_page_first": 26,
-      "answer_in_passages": 32,
-      "mean_reciprocal_rank": 0.65,
-      "median_ms": 10.2,
+      "answer_in_passages": 33,
+      "mean_reciprocal_rank": 0.657,
+      "median_ms": 10.8,
       "missed": [
         "a01",
         "a03",
@@ -103,7 +105,6 @@
         "a07",
         "a14",
         "z03",
-        "z04",
         "z05",
         "z11",
         "z17",
@@ -117,10 +118,10 @@
       ]
     },
     "hybrid": {
-      "right_page_first": 33,
+      "right_page_first": 34,
       "answer_in_passages": 39,
-      "mean_reciprocal_rank": 0.781,
-      "median_ms": 11.0,
+      "mean_reciprocal_rank": 0.791,
+      "median_ms": 12.2,
       "missed": [
         "a01",
         "a03",
@@ -136,15 +137,14 @@
       ]
     },
     "rerank": {
-      "right_page_first": 37,
-      "answer_in_passages": 43,
-      "mean_reciprocal_rank": 0.846,
-      "median_ms": 1550.6,
+      "right_page_first": 38,
+      "answer_in_passages": 44,
+      "mean_reciprocal_rank": 0.859,
+      "median_ms": 1480.2,
       "missed": [
         "a04",
         "a11",
         "a14",
-        "z04",
         "z16",
         "z17",
         "u12"

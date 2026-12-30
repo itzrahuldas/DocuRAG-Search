@@ -33,3 +33,4 @@ Thumbs.db
 
 # Downloaded by evals/public.py
 evals/public/documents/
+evals/results/answers.jsonl

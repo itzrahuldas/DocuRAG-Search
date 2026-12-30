@@ -12,6 +12,7 @@ from langchain_core.documents import Document
 from langchain_core.messages import AIMessage
 
 from evals import answers, public
+from src import models
 from src.chain import NOT_FOUND, ask_question
 from src.ingestion import process_uploaded_pdf
 
@@ -25,18 +26,48 @@ def test_there_are_fifty_complete_questions():
     assert len({question["id"] for question in questions}) == len(questions) == 50
     for question in questions:
         assert question["document"] in public.SOURCES
-        assert len(question["pages"]) == len(question["evidence"]) > 0
-        assert answers.states(question["answer"], question["facts"]), question["id"]
+        assert question["evidence"] and all(question["evidence"].values())
+        assert answers.states(question["answer"], question), question["id"]
 
 
 def test_the_fact_check_can_say_no():
     """A pattern that accepts everything would make every answer look right."""
-    for question in public.read_questions():
-        assert not answers.states(NOT_FOUND.replace("don't", "do not") if question["id"] != "z11" else "", question["facts"])
-    for question in public.read_questions():
-        others = [other for other in public.read_questions() if other["document"] != question["document"]]
-        wrong = sum(answers.states(other["answer"], question["facts"]) for other in others)
-        assert wrong <= 4, question["id"]
+    questions = public.read_questions()
+    for question in questions:
+        assert not answers.states(NOT_FOUND, question), question["id"]
+        others = [other for other in questions if other["document"] != question["document"]]
+        assert sum(answers.states(other["answer"], question) for other in others) <= 4, question["id"]
+
+
+@pytest.mark.parametrize(
+    ("name", "answer", "right"),
+    [
+        ("z11", "They don\u2019t have to [page 31].", True),
+        ("z11", "Yes. They must use the VPN, not another way.", False),
+        ("a05", "The framework doesn\u2019t prescribe a level.", True),
+        ("a05", "The document does not say anything about it.", False),
+        ("a14", "No, this should be carried out by others.", True),
+        ("a13", "There is no difference between the Current and the Target Profile.", False),
+        ("u01", "By 8\u202f% [page 103].", True),
+        ("u08", "18% more.", True),
+        ("u08", "18% less.", False),
+        ("u08", "25% more [page 18].", False),
+        ("u10", "The 5th Assessment Report, over 100 years.", True),
+        ("u13", "8 hours [page 10].", False),
+        ("u16", "Since 1 April 2019 [page 125].", True),
+        ("z06", "An agent must be installed on every device.", False),
+        ("z06", "Client devices don't need any software.", True),
+        ("z13", "Traffic is blocked.", False),
+    ],
+)
+def test_the_fact_check_on_single_answers(name, answer, right):
+    question = next(question for question in public.read_questions() if question["id"] == name)
+    assert answers.states(answer, question) is right
+
+
+def test_a_partly_found_answer_is_no_refusal():
+    assert answers.is_refusal(NOT_FOUND.replace("'", "\u2019"))
+    assert not answers.is_refusal(f"At most 90 euros [page 2]. Breakfast: {NOT_FOUND}")
 
 
 def test_every_setting_sends_the_same_amount_of_text():
@@ -51,9 +82,10 @@ def test_the_app_uses_the_setting_that_was_measured():
 
 def test_verify_finds_a_wrong_page():
     documents = {"a": make_pdf(["Nothing here.", "The review takes place in 2028."])}
-    question = {"id": "x", "document": "a", "pages": [2], "evidence": ["takes place in 2028"]}
+    question = {"id": "x", "document": "a", "evidence": {2: ["review takes", "takes place in 2028"]}}
     assert public.verify(documents, [question]) == []
-    assert public.verify(documents, [{**question, "pages": [1]}]) == ["x: 'takes place in 2028' is not on page 1"]
+    wrong = {**question, "evidence": {1: ["takes place in 2028"]}}
+    assert public.verify(documents, [wrong]) == ["x: 'takes place in 2028' is not on page 1"]
 
 
 def test_words_split_at_the_end_of_a_line_are_put_together():
@@ -61,7 +93,7 @@ def test_words_split_at_the_end_of_a_line_are_put_together():
 
 
 def test_a_right_page_without_the_answer_does_not_count_as_answered():
-    question = {"pages": [7], "evidence": ["no later than 2028"]}
+    question = {"evidence": {7: ["no later than 2028", "another way to say it"]}}
     found = [chunk(3, "x"), chunk(7, "The start of the page."), chunk(7, "It ends no later than 2028.")]
     assert public.judge(question, found, passages=2) == {"position": 2, "answered": False}
     assert public.judge(question, found, passages=3) == {"position": 2, "answered": True}
@@ -80,6 +112,31 @@ def test_the_summary_counts():
     }
 
 
+def test_the_comparison_uses_every_mode_and_the_given_setting(monkeypatch):
+    calls = []
+
+    class Index:
+        def __init__(self, chunks):
+            pass
+
+        def search(self, query, mode, k=8):
+            calls.append((query, mode, k))
+            # The right page is always second, the answer only in the third passage.
+            return [chunk(1, "x"), chunk(2, "nothing"), chunk(2, "the answer")]
+
+    monkeypatch.setattr(public, "DocumentIndex", Index)
+    monkeypatch.setattr(public, "process_uploaded_pdf", lambda *args: calls.append(args[1:]) or [])
+    questions = [{"id": "q", "document": "a", "question": "Why?", "evidence": {2: ["the answer"]}}]
+    results = public.compare({"a": b""}, questions, public.Setting(700, 70, 2))
+    assert calls[0] == ("a", 700, 70)
+    assert [call[1] for call in calls[1:] if call[0] == "Why?"] == ["vector", "hybrid", "rerank"]
+    assert {call[2] for call in calls[1:] if call[0] == "Why?"} == {10}
+    assert [result["answer_in_passages"] for result in results.values()] == [0, 0, 0]
+    assert [result["mean_reciprocal_rank"] for result in results.values()] == [0.5, 0.5, 0.5]
+    results = public.compare({"a": b""}, questions, public.Setting(700, 70, 3))
+    assert all(result["answer_in_passages"] == 1 for result in results.values())
+
+
 # --- Answers of the language model ------------------------------------------------------------------------
 
 
@@ -93,22 +150,32 @@ class PaidModel(FakeModel):
 @pytest.fixture
 def small_evaluation(monkeypatch, tmp_path):
     """Two questions about a two-page document instead of 56 about three."""
-    known = {"id": "q1", "document": "a", "question": "How many days of leave?", "pages": [1], "facts": [r"\b24\b"]}
+    known = {"id": "q1", "document": "a", "question": "How many days of leave?"}
+    known |= {"evidence": {1: ["24"]}, "facts": [r"\b24\b"]}
     questions = {"questions": [known], "unanswerable": [{"id": "n1", "document": "a", "question": "Who won?"}]}
     monkeypatch.setattr(answers, "read_questions", lambda name="questions": questions[name])
     monkeypatch.setattr(answers, "load_documents", lambda: {"a": make_pdf(["24 days of leave.", "Hotels cost 90 euros."])})
     monkeypatch.setattr(answers, "ANSWERS", tmp_path / "answers.jsonl")
     monkeypatch.setattr(answers, "MODES", ("vector", "hybrid"))
     model = PaidModel(*["24 days [page 1].", NOT_FOUND] * 2)
-    monkeypatch.setattr("src.models.get_chat_model", lambda: model)
+    monkeypatch.setattr("src.models.get_chat_model", lambda timeout, max_retries: model if max_retries == 0 else None)
     return model
+
+
+def test_the_price_is_right():
+    assert answers.cost("openai/gpt-oss-120b", 1_000_000, 0) == 0.33
+    assert answers.cost("openai/gpt-oss-120b", 0, 1_000_000) == 0.71
+    assert answers.cost("openai/gpt-oss-120b", 6_000, models.MAX_ANSWER_TOKENS) < answers.RESERVE
 
 
 def test_a_run_saves_every_answer_and_continues_where_it_stopped(small_evaluation):
     price = answers.cost("openai/gpt-oss-120b", 1000, 100)
     with pytest.raises(SystemExit, match="limit is"):
-        answers.run(limit=0.01 + 2.5 * price)
+        answers.run(limit=answers.RESERVE + 2.5 * price)
     assert len(answers.read_answers()) == 3
+    with pytest.raises(SystemExit, match="limit is"):  # the limit counts all runs together
+        answers.run(limit=answers.RESERVE + 2.5 * price)
+    assert len(small_evaluation.prompts) == 3
     answers.run(limit=1)
     assert [(entry["mode"], entry["id"]) for entry in answers.read_answers()] == [
         ("vector", "q1"), ("vector", "n1"), ("hybrid", "q1"), ("hybrid", "n1")
@@ -121,20 +188,57 @@ def test_a_run_saves_every_answer_and_continues_where_it_stopped(small_evaluatio
 def test_the_table_counts_facts_pages_and_refusals(small_evaluation):
     answers.run(limit=1)
     rows = answers.read_answers()
-    rows[2]["answer"], rows[0]["faithfulness"] = "30 days [page 1].", 0.5
+    rows[0] |= {"faithfulness": 0.5, "judge": "some/judge"}
+    rows[2] |= {"answer": "30 days.", "cited": False}
     answers.write_answers(rows)
-    vector, hybrid = answers.table().splitlines()[2:]
-    assert vector.startswith("| vector | 1 of 1 | 1 of 1 | 0.50 (1 judged) | 1 of 1 |")
-    assert hybrid.startswith("| hybrid | 0 of 1 | 1 of 1 | not judged | 1 of 1 |")
+    lines = answers.table().splitlines()
+    assert lines[2].startswith("| vector | 1 of 1 | 1 of 1 | 0.50 (1 judged) | 1 of 1 |")
+    assert lines[3].startswith("| hybrid | 0 of 1 | 0 of 1 | not judged | 1 of 1 |")
+    assert "judged by some/judge" in lines[-1]
 
 
-def test_judging_skips_refusals_and_continues_after_an_error(small_evaluation, monkeypatch):
+def test_a_lost_answer_is_saved_as_lost_and_does_not_stop_the_run(small_evaluation):
+    small_evaluation.answers[0] = "  "
     answers.run(limit=1)
-    values, seen = [1.0, RuntimeError("limit of the day"), float("nan")], []
+    rows = answers.read_answers()
+    assert len(rows) == 4 and rows[0]["error"] == "NoAnswer" and rows[0]["cost"] > 0
+    assert "| vector | 0 of 1 | 0 of 1 |" in answers.table() and "vector: 0 refusals" in answers.table()
+    assert "1 lost answers" in answers.table()
+
+
+def test_three_failures_in_a_row_stop_the_run_without_leaving_traces(small_evaluation):
+    invoke, broken = small_evaluation.invoke, [False, True, True, True]
+
+    def sometimes(messages):
+        if broken and broken.pop(0):
+            raise groq.APITimeoutError(request=httpx.Request("POST", "https://x.org"))
+        return invoke(messages)
+
+    small_evaluation.invoke = sometimes
+    with pytest.raises(SystemExit, match="APITimeoutError"):
+        answers.run(limit=1)
+    assert [row["id"] for row in answers.read_answers()] == ["q1"]
+    small_evaluation.answers = [NOT_FOUND, "24 days [page 1].", NOT_FOUND]
+    answers.run(limit=1)
+    assert len(answers.read_answers()) == 4
+
+
+def test_answers_of_two_models_are_not_mixed(small_evaluation, monkeypatch):
+    answers.run(limit=1)
+    monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-20b")
+    with pytest.raises(SystemExit, match="another model"):
+        answers.run(limit=1)
+
+
+def test_judging_skips_refusals_and_survives_an_error(small_evaluation, monkeypatch):
+    small_evaluation.answers = ["24 days [page 1].", "Team A won.", "24 days [page 1].", NOT_FOUND]
+    answers.run(limit=1)
+    values, seen = [RuntimeError("no valid JSON"), 1.0], []
 
     def fake_ragas(judge_model, budget):
         async def faithfulness(question, answer, passages):
-            seen.append(answer)
+            seen.append(passages)
+            budget.spent += 0.001
             value = values.pop(0)
             if isinstance(value, Exception):
                 raise value
@@ -143,12 +247,13 @@ def test_judging_skips_refusals_and_continues_after_an_error(small_evaluation, m
         return faithfulness
 
     monkeypatch.setattr(answers, "ragas_faithfulness", fake_ragas)
-    with pytest.raises(SystemExit, match="RuntimeError. Progress is saved"):
-        answers.judge(limit=1)
-    assert [entry.get("faithfulness") for entry in answers.read_answers()] == [1.0, None, None, None]
     answers.judge(limit=1)
-    assert seen == ["24 days [page 1]."] * 3
-    assert "0.00" not in answers.table() and "1.00 (1 judged)" in answers.table()
+    answers.judge(limit=1)  # nothing is judged twice
+    rows = answers.read_answers()
+    assert [row.get("faithfulness", "not judged") for row in rows] == [None, "not judged", 1.0, "not judged"]
+    assert rows[0]["judge_error"] == "RuntimeError" and rows[2]["judge_cost"] == pytest.approx(0.001)
+    assert all("Page 1" in "".join(passages) and "Page 2" in "".join(passages) for passages in seen)
+    assert "1.00 (1 judged)" in answers.table()
 
 
 def test_an_unknown_price_stops_before_the_first_call(small_evaluation, monkeypatch):
@@ -160,8 +265,14 @@ def test_an_unknown_price_stops_before_the_first_call(small_evaluation, monkeypa
 
 @pytest.mark.parametrize(("seconds", "stops"), [("7", False), ("600", True)])
 def test_a_short_limit_is_waited_out_and_a_long_one_stops_the_run(small_evaluation, monkeypatch, seconds, stops):
-    slept = []
-    monkeypatch.setattr(answers.time, "sleep", slept.append)
+    slept, clock = [], [0.0]
+
+    def sleep(seconds):
+        slept.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr(answers.time, "sleep", sleep)
+    monkeypatch.setattr(answers.time, "perf_counter", lambda: clock[0])
     invoke, calls = small_evaluation.invoke, []
 
     def limited(messages):
@@ -178,13 +289,14 @@ def test_a_short_limit_is_waited_out_and_a_long_one_stops_the_run(small_evaluati
     else:
         answers.run(limit=1)
         assert slept == [7.0] and len(answers.read_answers()) == 4
+        assert {row["seconds"] for row in answers.read_answers()} == {0}  # the pause is not answer time
 
 
 def test_spending_needs_a_limit_and_a_key(capsys):
     with pytest.raises(SystemExit):
         answers.main(["run"])
     assert "--limit" in capsys.readouterr().err
-    with pytest.raises(Exception, match="GROQ_API_KEY"):
+    with pytest.raises(SystemExit, match="GROQ_API_KEY"):
         answers.main(["run", "--limit", "1"])
 
 
