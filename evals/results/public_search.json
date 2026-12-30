@@ -1,0 +1,154 @@
+{
+  "500": {
+    "vector": {
+      "right_page_first": 33,
+      "answer_in_passages": 40,
+      "mean_reciprocal_rank": 0.746,
+      "median_ms": 10.5,
+      "missed": [
+        "a01",
+        "a05",
+        "a06",
+        "a11",
+        "z03",
+        "z05",
+        "z10",
+        "z17",
+        "u10",
+        "u14"
+      ]
+    },
+    "hybrid": {
+      "right_page_first": 31,
+      "answer_in_passages": 45,
+      "mean_reciprocal_rank": 0.735,
+      "median_ms": 13.2,
+      "missed": [
+        "a04",
+        "a05",
+        "z05",
+        "z17",
+        "u10"
+      ]
+    },
+    "rerank": {
+      "right_page_first": 39,
+      "answer_in_passages": 48,
+      "mean_reciprocal_rank": 0.877,
+      "median_ms": 359.2,
+      "missed": [
+        "a05",
+        "z17"
+      ]
+    }
+  },
+  "1000": {
+    "vector": {
+      "right_page_first": 32,
+      "answer_in_passages": 40,
+      "mean_reciprocal_rank": 0.747,
+      "median_ms": 10.2,
+      "missed": [
+        "a01",
+        "a04",
+        "a06",
+        "z05",
+        "z11",
+        "z17",
+        "u07",
+        "u10",
+        "u11",
+        "u14"
+      ]
+    },
+    "hybrid": {
+      "right_page_first": 35,
+      "answer_in_passages": 44,
+      "mean_reciprocal_rank": 0.793,
+      "median_ms": 12.2,
+      "missed": [
+        "a01",
+        "a04",
+        "a06",
+        "a15",
+        "z17",
+        "u10"
+      ]
+    },
+    "rerank": {
+      "right_page_first": 39,
+      "answer_in_passages": 45,
+      "mean_reciprocal_rank": 0.859,
+      "median_ms": 636.6,
+      "missed": [
+        "a03",
+        "a04",
+        "a05",
+        "z17",
+        "u10"
+      ]
+    }
+  },
+  "2000": {
+    "vector": {
+      "right_page_first": 26,
+      "answer_in_passages": 32,
+      "mean_reciprocal_rank": 0.65,
+      "median_ms": 10.2,
+      "missed": [
+        "a01",
+        "a03",
+        "a04",
+        "a06",
+        "a07",
+        "a14",
+        "z03",
+        "z04",
+        "z05",
+        "z11",
+        "z17",
+        "u03",
+        "u07",
+        "u10",
+        "u11",
+        "u12",
+        "u14",
+        "u16"
+      ]
+    },
+    "hybrid": {
+      "right_page_first": 33,
+      "answer_in_passages": 39,
+      "mean_reciprocal_rank": 0.781,
+      "median_ms": 11.0,
+      "missed": [
+        "a01",
+        "a03",
+        "a04",
+        "a06",
+        "a14",
+        "a15",
+        "z03",
+        "z11",
+        "z17",
+        "u07",
+        "u12"
+      ]
+    },
+    "rerank": {
+      "right_page_first": 37,
+      "answer_in_passages": 43,
+      "mean_reciprocal_rank": 0.846,
+      "median_ms": 1550.6,
+      "missed": [
+        "a04",
+        "a11",
+        "a14",
+        "z04",
+        "z16",
+        "z17",
+        "u12"
+      ]
+    }
+  }
+}
