@@ -1,86 +1,29 @@
-import os
-import tempfile
-from typing import List
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+"""From an uploaded PDF to chunks of text that remember their page."""
+
+import io
+
 from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
-def load_pdf(file_path: str) -> List[Document]:
-    """
-    Load a PDF file and return its pages as LangChain Documents.
-    """
-    if not os.path.exists(file_path):
-        raise FileNotFoundError(f"PDF file not found at: {file_path}")
-        
-    loader = PyPDFLoader(file_path)
-    documents = loader.load()
-    return documents
 
-def split_documents(documents: List[Document], chunk_size: int = 1000, chunk_overlap: int = 200) -> List[Document]:
-    """
-    Split a list of LangChain Documents into smaller chunks for vector storage.
-    Uses RecursiveCharacterTextSplitter for optimal semantic chunking.
-    """
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=chunk_size,
-        chunk_overlap=chunk_overlap,
-        separators=["\n\n", "\n", " ", ""]
-    )
-    
-    chunks = text_splitter.split_documents(documents)
-    return chunks
+class UnreadablePdf(ValueError):
+    pass
 
-def process_uploaded_pdf(uploaded_file_bytes: bytes, filename: str) -> List[Document]:
-    """
-    Helper function to process a PDF uploaded via Streamlit.
-    Saves the bytes to a temporary file, loads, and chunks it.
-    """
-    # Create a temporary file to save the uploaded PDF
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
-        tmp_file.write(uploaded_file_bytes)
-        tmp_path = tmp_file.name
-        
+
+def process_uploaded_pdf(data: bytes, filename: str, chunk_size: int = 1000, chunk_overlap: int = 200) -> list[Document]:
+    """Split a PDF into chunks. A chunk never crosses a page, so its page number is always right."""
     try:
-        # Load and split the documents
-        documents = load_pdf(tmp_path)
-        
-        # Add metadata about the source filename
-        for doc in documents:
-            doc.metadata["source"] = filename
-            
-        chunks = split_documents(documents)
-        return chunks
-    finally:
-        # Clean up the temporary file
-        if os.path.exists(tmp_path):
-            os.remove(tmp_path)
+        texts = [page.extract_text() for page in PdfReader(io.BytesIO(data)).pages]
+    except (PyPdfError, ValueError, KeyError, TypeError) as error:
+        raise UnreadablePdf(f"{filename} is not a readable PDF, or it needs a password.") from error
 
-if __name__ == "__main__":
-    # Smoke test - requires a sample PDF in data/sample.pdf
-    sample_pdf_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "sample.pdf")
-    
-    print(f"Testing ingestion pipeline with: {sample_pdf_path}")
-    
-    if os.path.exists(sample_pdf_path):
-        try:
-            print("1. Loading PDF...")
-            docs = load_pdf(sample_pdf_path)
-            print(f"   Loaded {len(docs)} pages.")
-            
-            print("2. Splitting text...")
-            chunks = split_documents(docs)
-            print(f"   Created {len(chunks)} chunks.")
-            
-            if chunks:
-                print("\nSample of first chunk:")
-                print("-" * 50)
-                # Safely encode to avoid Windows charmap errors
-                print(chunks[0].page_content[:200].encode('ascii', 'replace').decode('ascii') + "...")
-                print("-" * 50)
-                print(f"Metadata: {chunks[0].metadata}")
-                
-            print("\n[SUCCESS] Ingestion pipeline test passed!")
-        except Exception as e:
-            print(f"[ERROR] Error during test: {e}")
-    else:
-        print(f"⚠️ Skipping test: No sample PDF found at {sample_pdf_path}")
+    pages = [
+        Document(page_content=text, metadata={"source": filename, "page": number})
+        for number, text in enumerate(texts, start=1)
+        if text.strip()
+    ]
+    if not pages:
+        raise UnreadablePdf(f"{filename} has no text. A scanned PDF needs text recognition (OCR) first.")
+    return RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap).split_documents(pages)

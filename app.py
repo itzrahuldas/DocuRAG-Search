@@ -1,164 +1,79 @@
+"""Chat with a PDF. Run: streamlit run app.py"""
+
 import streamlit as st
-import os
-from dotenv import load_dotenv
 
-# Must be the first Streamlit command
-st.set_page_config(
-    page_title="DocuRAG-Search",
-    page_icon="📄",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
+from src import models
+from src.chain import ask_question
+from src.ingestion import UnreadablePdf, process_uploaded_pdf
+from src.search import DocumentIndex
 
-# Load environment variables
-load_dotenv()
 
-# Import our backend modules
-from src.ingestion import process_uploaded_pdf
-from src.embeddings import create_vector_store, load_vector_store
-from src.chain import ask_question, GROQ_MODEL
-
-def initialize_session_state():
-    """Initialize session state variables if they don't exist."""
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-    if "vectorstore" not in st.session_state:
-        st.session_state.vectorstore = None
-    if "current_file" not in st.session_state:
-        st.session_state.current_file = None
-        
-def process_pdf(uploaded_file):
-    """Handle PDF upload, chunking, and embedding."""
+def load_document(uploaded_file) -> None:
+    """Build the index of this session. Nothing is written to disk, and no other session can reach it."""
     try:
-        with st.spinner("📄 Reading PDF and splitting into chunks..."):
-            file_bytes = uploaded_file.getvalue()
-            filename = uploaded_file.name
-            
-            # Process PDF to chunks
-            chunks = process_uploaded_pdf(file_bytes, filename)
-            st.toast(f"Created {len(chunks)} chunks from {filename}", icon="✅")
-            
-        with st.spinner("🧠 Generating embeddings and building FAISS vector store..."):
-            # Create vector store
-            vectorstore = create_vector_store(chunks)
-            st.session_state.vectorstore = vectorstore
-            st.session_state.current_file = filename
-            
-        st.success(f"Ready! You can now ask questions about '{filename}'.")
-        
-        # Clear chat history for new file
-        st.session_state.messages = []
-        
-    except Exception as e:
-        st.error(f"Error processing PDF: {str(e)}")
+        with st.spinner("Reading the PDF..."):
+            chunks = process_uploaded_pdf(uploaded_file.getvalue(), uploaded_file.name)
+            index = DocumentIndex(chunks)
+    except UnreadablePdf as error:
+        st.error(str(error))
+        index = None
+    st.session_state.index = index
+    st.session_state.file_id = uploaded_file.file_id
+    st.session_state.messages = []
 
-def main():
-    initialize_session_state()
-    
-    # Check for API Key
-    api_key = os.getenv("GROQ_API_KEY")
-    if not api_key or api_key == "your_groq_api_key_here":
-        st.error("⚠️ **GROQ_API_KEY is missing!** Please add your Groq API key to the `.env` file to enable the chat.")
-    
-    # Sidebar
+
+def show(message: dict) -> None:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+        if message.get("sources"):
+            pages = ", ".join(map(str, message["pages"]))
+            st.caption(f"Source: page {pages}" if message["cited"] else f"The answer names no page. Searched: page {pages}")
+            with st.expander("Show the passages"):
+                for source in message["sources"]:
+                    st.markdown(f"**Page {source.metadata['page']}**")
+                    st.text(source.page_content)
+
+
+def main() -> None:
+    st.set_page_config(page_title="DocuRAG-Search", page_icon="📄")
+    st.session_state.setdefault("messages", [])
+    st.session_state.setdefault("index", None)
+    st.session_state.setdefault("file_id", None)
+
+    st.title("Chat with your PDF")
+    if not models.has_key():
+        st.error("GROQ_API_KEY is missing. Copy .env.example to .env and add your key.")
+
     with st.sidebar:
-        st.title("📄 DocuRAG-Search")
-        st.markdown("Upload a PDF and ask questions about its content.")
-        
-        st.divider()
-        
-        # File uploader
-        uploaded_file = st.file_uploader(
-            "Upload your PDF", 
-            type=["pdf"],
-            help="Limit 50MB per file"
-        )
-        
-        if uploaded_file and uploaded_file.name != st.session_state.current_file:
-            process_pdf(uploaded_file)
-            
-        # Try to load existing vectorstore on startup if none is loaded
-        if not st.session_state.vectorstore and not uploaded_file:
-            with st.spinner("Checking for existing database..."):
-                vs = load_vector_store()
-                if vs:
-                    st.session_state.vectorstore = vs
-                    st.session_state.current_file = "Loaded from disk"
-                    st.success("Loaded existing vector database.")
-                    
-        st.divider()
-        st.markdown("### About")
-        st.markdown(f"""
-        **Tech Stack:**
-        - 🦜🔗 LangChain
-        - 🧠 FAISS
-        - 🤗 HuggingFace
-        - ⚡ Groq (`{GROQ_MODEL}`)
-        - 👑 Streamlit
-        """)
-        
-    # Main Chat Area
-    st.title("💬 Chat with your PDF")
-    
-    # Show active file context
-    if st.session_state.current_file:
-        st.info(f"Currently chatting with: **{st.session_state.current_file}**")
-    else:
-        st.info("👈 Please upload a PDF in the sidebar to get started.")
-        
-    # Display chat messages
+        uploaded_file = st.file_uploader("Upload a PDF", type=["pdf"], help="At most 50 MB, with real text (not a scan)")
+        if uploaded_file and uploaded_file.file_id != st.session_state.file_id:
+            load_document(uploaded_file)
+        elif not uploaded_file and st.session_state.file_id:
+            st.session_state.update(index=None, file_id=None, messages=[])
+        st.caption("Your document stays in this session's memory. It is gone when you close the page.")
+        st.caption(f"Model: {models.chat_model_name()}. Search: {models.search_mode()}.")
+
+    if not st.session_state.index:
+        st.info("Upload a PDF in the sidebar to start.")
+        return
+
     for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
-            if "sources" in message:
-                with st.expander("📚 View Sources"):
-                    for i, source in enumerate(message["sources"]):
-                        st.markdown(f"**Source {i+1}** (from {source.metadata.get('source', 'unknown')}):")
-                        st.markdown(f"> {source.page_content}")
-                        st.divider()
+        show(message)
 
-    # Chat Input
-    if prompt := st.chat_input("Ask a question about the document..."):
-        if not st.session_state.vectorstore:
-            st.warning("Please upload a PDF first!")
+    question = st.chat_input("Ask something about the document")
+    if question:
+        asked = {"role": "user", "content": question}
+        show(asked)
+        try:
+            with st.spinner("Searching and answering..."):
+                result = ask_question(st.session_state.index, question, st.session_state.messages)
+        except Exception as error:  # the chat must survive a failed call, for example a rate limit
+            st.error(f"No answer: {error}")
             return
-            
-        # Add user message to chat history
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        
-        # Display user message in chat message container
-        with st.chat_message("user"):
-            st.markdown(prompt)
+        answered = {"role": "assistant", "content": result["answer"]}
+        answered |= {name: result[name] for name in ("sources", "pages", "cited")}
+        show(answered)
+        st.session_state.messages += [asked, answered]
 
-        # Display assistant response in chat message container
-        with st.chat_message("assistant"):
-            message_placeholder = st.empty()
-            
-            with st.spinner("Thinking..."):
-                try:
-                    # Query directly using vectorstore — chain is built fresh each time
-                    result = ask_question(st.session_state.vectorstore, prompt)
-                    
-                    answer = result["answer"]
-                    sources = result["sources"]
-                    
-                    message_placeholder.markdown(answer)
-                    
-                    # Add sources in an expander
-                    with st.expander("📚 View Sources"):
-                        for i, source in enumerate(sources):
-                            st.markdown(f"**Source {i+1}** (from {source.metadata.get('source', 'unknown')}):")
-                            st.markdown(f"> {source.page_content}")
-                            st.divider()
-                            
-                    # Add assistant response to chat history
-                    st.session_state.messages.append({
-                        "role": "assistant", 
-                        "content": answer,
-                        "sources": sources
-                    })
-                except Exception as e:
-                    st.error(f"Error generating answer: {str(e)}")
 
-if __name__ == "__main__":
-    main()
+main()
