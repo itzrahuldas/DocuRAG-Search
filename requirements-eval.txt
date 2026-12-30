@@ -1,0 +1,3 @@
+# Only for "python -m evals.answers judge". Kept apart, because ragas brings many packages that the app doesn't need.
+-r requirements.txt
+ragas==0.4.4
