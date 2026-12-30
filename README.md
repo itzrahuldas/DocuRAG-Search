@@ -6,6 +6,18 @@ Ask questions about a PDF and get short answers that name the page they come fro
 
 It works in two ways: as a chat in the browser (Streamlit) and as an HTTP API (FastAPI). The search runs on your computer. Only the question, the earlier messages and the passages that were found go to a language model at [Groq](https://groq.com).
 
+## Which search finds the answer?
+
+I compared three searches on 50 questions about three public documents with 260 pages: two NIST guides and a UK methodology paper on emission factors.
+
+| Search | Answer found | Right page first | Median search time |
+|---|---:|---:|---:|
+| Vectors (`vector`) | 40 of 50 | 33 of 50 | 10 ms |
+| Vectors and words (`hybrid`) | 45 of 50 | 31 of 50 | 13 ms |
+| The same, then sorted by a second model (`rerank`) | 48 of 50 | 39 of 50 | 359 ms |
+
+"Answer found" means that the text with the answer is among the passages that the language model gets. Re-ranking finds 8 answers that vectors alone miss, and loses none, so the app uses it. How this was measured, and its limits, are [below](#how-the-searches-were-compared).
+
 ## What it does
 
 - **Names the page.** The model is told to name a page for each fact. The app shows only pages that the model really received, so an invented page number never appears as a source. If the model names none, the app says so and lists the pages it searched.
@@ -18,28 +30,39 @@ It works in two ways: as a chat in the browser (Streamlit) and as an HTTP API (F
 ```
 PDF → text per page → chunks with page numbers → search index (in memory)
                                                         ↓
-question + earlier messages → full question → the 4 best chunks → Groq → answer with pages
+question + earlier messages → full question → the 8 best chunks → Groq → answer with pages
 ```
 
 The search has three modes, set with `SEARCH_MODE`:
 
 | Mode | How it searches |
 |---|---|
-| `vector` (default) | Finds passages with a similar meaning, with the MiniLM model and FAISS |
+| `vector` | Finds passages with a similar meaning, with the MiniLM model and FAISS |
 | `hybrid` | Adds a word search (BM25), which finds codes and names, and merges both by rank |
-| `rerank` | Takes the best 20 of the hybrid search and lets a second model sort them |
+| `rerank` (default) | Takes the best 20 of the hybrid search and lets a second model sort them |
 
-## Comparison of the searches
+## How the searches were compared
 
-`python -m evals.evaluate run` asks 16 questions about an invented 8-page handbook and checks whether the right page is found. The handbook has short pages, so it is split into 23 chunks of at most 350 characters (the app uses 1,000). The time is the search alone on one laptop, without the language model.
+```
+python -m evals.public verify
+python -m evals.public search
+```
 
-| Search | Right page first | Right page in the top 4 | Mean reciprocal rank | Median time |
-|---|---:|---:|---:|---:|
-| vector | 75% | 100% | 0.88 | 16 ms |
-| hybrid | 94% | 94% | 0.95 | 15 ms |
-| rerank | 100% | 100% | 1.00 | 224 ms |
+The first command downloads the documents and checks that the answer to each question is on the named pages. The second runs the comparison (about 5 minutes). Neither needs a key.
 
-This set is small and was written for this project. It protects against mistakes, and CI runs it on every change, but it can't show which search is best. It does show a weakness of the word search: in one question, everyday words push the right page out of the top 4. A comparison on public documents with 50 questions is the next step.
+- **Questions:** written from reading the documents, before any search ran on them. A question counts every page that holds its answer.
+- **Chunk size:** also compared. The model always gets about 4,000 characters, so no setting wins by sending more text. Answers found, out of 50:
+
+| Characters per chunk | `vector` | `hybrid` | `rerank` |
+|---:|---:|---:|---:|
+| 500 | 40 | 45 | 48 |
+| 1,000 | 40 | 44 | 45 |
+| 2,000 | 32 | 39 | 43 |
+
+- **How sure is this?** Re-ranking against vectors alone is a clear difference (8 to 0 questions, sign test p = 0.008). Between `rerank` and `hybrid` it is 3 to 0, which could be chance. The best setting was also chosen on these same 50 questions, so expect a little less on other documents.
+- **Not measured yet:** the answers of the language model themselves. `evals/answers.py` is ready for that. It scores right facts, right pages, faithfulness (with RAGAS), time and cost, but it needs a Groq key.
+
+A second, small set runs in CI on every change: 16 questions about an invented handbook (`python -m evals.evaluate check`). It is there to notice mistakes, not to compare.
 
 ## Run it
 
@@ -60,7 +83,7 @@ Then put your key into `.env`. On macOS or Linux use `source .venv/bin/activate`
 pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 ```
 
-**Chat:** `streamlit run app.py`, then open http://localhost:8501. The first upload downloads the search model (90 MB).
+**Chat:** `streamlit run app.py`, then open http://localhost:8501. The first upload and the first question each download a search model (90 MB each).
 
 **API:** `uvicorn api:app`, then open http://localhost:8000/docs to try it. Or from Python:
 
@@ -82,7 +105,7 @@ print(answer.json())
 |---|---|---|
 | `GROQ_API_KEY` | your key | none |
 | `GROQ_MODEL` | any [current Groq model](https://console.groq.com/docs/models) | `openai/gpt-oss-120b` |
-| `SEARCH_MODE` | `vector`, `hybrid` or `rerank` | `vector` |
+| `SEARCH_MODE` | `vector`, `hybrid` or `rerank` | `rerank` |
 
 ## Tests
 
@@ -102,15 +125,15 @@ The tests use a fake language model, so they need no key and no network. The sec
 - `src/search.py`: the three searches
 - `src/chain.py`: the prompts, the follow-up questions and the page numbers
 - `src/models.py`: the models and their settings
-- `evals/`: the comparison of the searches
+- `evals/`: the questions, the comparisons and their results
 - `tests/`: tests for all of it
 
 ## Limits
 
 - PDFs need real text, at most 500 pages and 50 MB. Scanned pages would need text recognition first.
 - Tables and pictures are read as plain text or not at all.
-- It works best with English. The search model reads only the first 256 tokens of a chunk, and other languages need more tokens for the same text.
-- An answer that needs facts from many pages can miss some, because the model sees only 4 passages.
+- It works best with English, because the search models were trained on English text.
+- An answer that needs facts from many pages can miss some, because the model sees only 8 short passages.
 - There is no login. The chat and the API are only reachable from your own computer. Put a login in front before you change that.
 - The API keeps the last 20 documents in memory. They are gone after a restart.
 - Your question and the found passages are sent to Groq. Don't use it for documents that must not leave your computer.
