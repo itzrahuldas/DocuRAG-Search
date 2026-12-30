@@ -1,3 +1,5 @@
+import json
+
 from conftest import WordEmbeddings
 
 from evals import evaluate
@@ -20,7 +22,7 @@ def test_the_score_counts_positions():
     }
 
 
-def test_every_question_of_the_sample_has_its_answer_on_the_named_page():
+def test_the_sample_asks_about_every_page():
     pages = (evaluate.FOLDER / "sample" / "handbook.txt").read_text(encoding="utf-8").split("\n=====\n")
     questions = evaluate.read_questions()
     assert len({question["id"] for question in questions}) == len(questions) == 16
@@ -43,6 +45,14 @@ def test_the_check_fails_when_the_search_gets_worse(monkeypatch, capsys):
     monkeypatch.setattr(evaluate, "process_uploaded_pdf", off_by_one)
     assert evaluate.main(["check"]) == 1
     assert "Below the floor" in capsys.readouterr().out
+
+
+def test_a_reranker_that_does_nothing_is_below_its_floor():
+    """Without re-ranking, the third search is the second one. Its floor must be higher than that result."""
+    measured = json.loads((evaluate.FOLDER / "results" / "sample.json").read_text(encoding="utf-8"))
+    assert evaluate.FLOORS["rerank"] > measured["hybrid"]["mean_reciprocal_rank"]
+    for mode, floor in evaluate.FLOORS.items():
+        assert measured[mode]["mean_reciprocal_rank"] - 0.05 <= floor <= measured[mode]["mean_reciprocal_rank"]
 
 
 def test_the_evaluation_uses_a_real_pdf():

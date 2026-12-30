@@ -5,6 +5,7 @@
 
 No key is needed: embeddings and re-ranking run on this computer. The document is an invented handbook
 (evals/sample/handbook.txt), which is turned into a real PDF first, so that reading PDFs is tested too.
+The time is that of the search alone, without reading the PDF and without the language model.
 """
 
 import argparse
@@ -22,7 +23,9 @@ from src.search import MODES, DocumentIndex
 FOLDER = Path(__file__).resolve().parent
 K = 4  # passages that the language model gets
 CHUNK_SIZE, CHUNK_OVERLAP = 350, 50  # smaller than in the app, because the pages of the sample are short
-FLOORS = {"vector": 0.80, "hybrid": 0.88, "rerank": 0.92}  # mean reciprocal rank, a little below the measured values
+# Mean reciprocal rank, a little below the measured values. The floor of rerank is above the result of hybrid,
+# so that a re-ranking step that does nothing is noticed.
+FLOORS = {"vector": 0.85, "hybrid": 0.92, "rerank": 0.98}
 
 
 def sample_pdf() -> bytes:
@@ -80,7 +83,7 @@ def main(arguments: list[str] | None = None) -> int:
     index = DocumentIndex(process_uploaded_pdf(sample_pdf(), "handbook.pdf", CHUNK_SIZE, CHUNK_OVERLAP))
     results = evaluate(index, questions)
 
-    print(f"{len(questions)} questions, {len(index.chunks)} chunks\n")
+    print(f"{len(questions)} questions, {len(index.chunks)} chunks of at most {CHUNK_SIZE} characters\n")
     print(f"| Search | Right page first | Right page in the top {K} | Mean reciprocal rank | Median time |")
     print("|---|---:|---:|---:|---:|")
     for mode, result in results.items():

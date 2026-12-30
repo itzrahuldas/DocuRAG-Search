@@ -8,10 +8,10 @@ It works in two ways: as a chat in the browser (Streamlit) and as an HTTP API (F
 
 ## What it does
 
-- **Names the page.** The model must name a page for each fact. The app shows only pages that the model really received, so an invented page number never appears as a source.
+- **Names the page.** The model is told to name a page for each fact. The app shows only pages that the model really received, so an invented page number never appears as a source. If the model names none, the app says so and lists the pages it searched.
 - **Says when it doesn't know.** If the passages don't hold the answer, it says so and shows no pages.
 - **Understands follow-ups.** "And in a hotel?" is first turned into a full question, then searched.
-- **Keeps documents apart.** Each session has its own index in memory. Nothing is saved, and nobody else can ask about your file.
+- **Keeps documents apart.** Each session has its own index in memory. Nothing is kept on disk, and nobody else can ask about your file.
 
 ## How it works
 
@@ -31,15 +31,15 @@ The search has three modes, set with `SEARCH_MODE`:
 
 ## Comparison of the searches
 
-`python -m evals.evaluate run` asks 16 questions about an invented 8-page handbook and checks whether the right page is found:
+`python -m evals.evaluate run` asks 16 questions about an invented 8-page handbook and checks whether the right page is found. The handbook has short pages, so it is split into 23 chunks of at most 350 characters (the app uses 1,000). The time is the search alone on one laptop, without the language model.
 
 | Search | Right page first | Right page in the top 4 | Mean reciprocal rank | Median time |
 |---|---:|---:|---:|---:|
-| vector | 75% | 100% | 0.88 | 10 ms |
-| hybrid | 94% | 100% | 0.95 | 11 ms |
-| rerank | 100% | 100% | 1.00 | 212 ms |
+| vector | 75% | 100% | 0.88 | 16 ms |
+| hybrid | 94% | 94% | 0.95 | 15 ms |
+| rerank | 100% | 100% | 1.00 | 224 ms |
 
-This set is small and was written for this project. It protects against mistakes, and CI runs it on every change, but it can't show which search is best. A comparison on public documents with 50 questions is the next step.
+This set is small and was written for this project. It protects against mistakes, and CI runs it on every change, but it can't show which search is best. It does show a weakness of the word search: in one question, everyday words push the right page out of the top 4. A comparison on public documents with 50 questions is the next step.
 
 ## Run it
 
@@ -54,15 +54,28 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-On macOS or Linux use `source .venv/bin/activate` and `cp .env.example .env`. Then put your key into `.env`.
+Then put your key into `.env`. On macOS or Linux use `source .venv/bin/activate` and `cp .env.example .env`. On Linux, this avoids several gigabytes of GPU files:
+
+```
+pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+```
 
 **Chat:** `streamlit run app.py`, then open http://localhost:8501. The first upload downloads the search model (90 MB).
 
-**API:** `uvicorn api:app`, then open http://localhost:8000/docs to try it. Or from the command line:
+**API:** `uvicorn api:app`, then open http://localhost:8000/docs to try it. Or from Python:
 
-```
-curl -F "file=@handbook.pdf" http://localhost:8000/documents
-curl -H "Content-Type: application/json" -d "{\"question\": \"How many days of leave do I get?\"}" http://localhost:8000/documents/DOCUMENT_ID/questions
+```python
+import httpx
+
+api = "http://localhost:8000"
+with open("your.pdf", "rb") as file:
+    document = httpx.post(f"{api}/documents", files={"file": file}, timeout=120).json()
+answer = httpx.post(
+    f"{api}/documents/{document['document_id']}/questions",
+    json={"question": "What is this document about?"},
+    timeout=60,
+)
+print(answer.json())
 ```
 
 | Setting in `.env` | Meaning | Default |
@@ -94,8 +107,11 @@ The tests use a fake language model, so they need no key and no network. The sec
 
 ## Limits
 
-- PDFs need real text. Scanned pages would need text recognition first.
+- PDFs need real text, at most 500 pages and 50 MB. Scanned pages would need text recognition first.
 - Tables and pictures are read as plain text or not at all.
+- It works best with English. The search model reads only the first 256 tokens of a chunk, and other languages need more tokens for the same text.
 - An answer that needs facts from many pages can miss some, because the model sees only 4 passages.
-- The API has no login. Keep it on your own computer, or put a login in front of it.
+- There is no login. The chat and the API are only reachable from your own computer. Put a login in front before you change that.
+- The API keeps the last 20 documents in memory. They are gone after a restart.
 - Your question and the found passages are sent to Groq. Don't use it for documents that must not leave your computer.
+- A PDF can hold hidden instructions for the model. The prompt tells the model to ignore them, and the chat loads no pictures from answers and shows every link with its full address. Neither is a guarantee.

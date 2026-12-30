@@ -24,8 +24,8 @@ def load_document(uploaded_file) -> None:
     st.session_state.messages = []
 
 
-def without_links(text: str) -> str:
-    """Switch off Markdown links and pictures.
+def without_pictures(text: str) -> str:
+    """Switch off Markdown pictures and links with a hidden target. A plain address stays a link, shown in full.
 
     A browser loads a picture on its own. Text hidden in a PDF could make the model write a picture address
     that carries parts of the chat to a stranger.
@@ -35,7 +35,7 @@ def without_links(text: str) -> str:
 
 def show(message: dict) -> None:
     with st.chat_message(message["role"]):
-        st.markdown(without_links(message["content"]))
+        st.markdown(without_pictures(message["content"]))
         if message.get("sources"):
             pages = ", ".join(map(str, message["pages"]))
             st.caption(f"Source: page {pages}" if message["cited"] else f"The answer names no page. Searched: page {pages}")

