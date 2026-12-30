@@ -15,8 +15,9 @@ def load_document(uploaded_file) -> None:
     try:
         with st.spinner("Reading the PDF..."):
             chunks = process_uploaded_pdf(uploaded_file.getvalue(), uploaded_file.name)
+            models.load_search_models()
             index = DocumentIndex(chunks)
-    except UnreadablePdf as error:
+    except (UnreadablePdf, models.SearchModelMissing) as error:
         st.error(str(error))
         index = None
     st.session_state.index = index

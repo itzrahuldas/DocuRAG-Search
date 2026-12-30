@@ -7,6 +7,8 @@ import pytest
 from conftest import FakeModel, make_pdf
 from streamlit.testing.v1 import AppTest
 
+from src import models
+
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
 
@@ -98,6 +100,12 @@ def test_another_file_with_the_same_name_replaces_the_first(model, handbook):
 def test_a_scan_gets_a_clear_message(model):
     app = with_pdf(open_app(), make_pdf([""]))
     assert "no text" in app.error[0].value and not app.exception
+
+
+def test_a_failed_download_of_a_search_model_is_explained(model, handbook, monkeypatch):
+    monkeypatch.setattr("src.models.get_reranker", lambda: (_ for _ in ()).throw(models.SearchModelMissing()))
+    app = with_pdf(open_app(), handbook)
+    assert "needs the internet" in app.error[0].value and not app.chat_input
 
 
 def test_a_failed_call_does_not_break_the_chat(model, handbook):

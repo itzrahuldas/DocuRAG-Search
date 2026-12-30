@@ -15,6 +15,7 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
 
+MAX_ANSWER_TOKENS = 4000  # also counts the thinking of the model, and limits what one answer can cost
 SEARCH_MODES = ("vector", "hybrid", "rerank")
 _loading = Lock()  # two first uploads at the same time must not load a model twice
 
@@ -25,6 +26,13 @@ class MissingKey(RuntimeError):
 
 class NoAnswer(RuntimeError):
     pass
+
+
+class SearchModelMissing(RuntimeError):
+    """The search models are downloaded when they are used for the first time."""
+
+    def __init__(self):
+        super().__init__("A search model could not be loaded. The first use needs the internet. Try again.")
 
 
 def explain(error: Exception) -> str:
@@ -53,25 +61,45 @@ def has_key() -> bool:
     return os.getenv("GROQ_API_KEY", "") not in ("", "your_groq_api_key_here")
 
 
-def get_chat_model():
+def get_chat_model(timeout: float = 20, max_retries: int = 1):
+    """Without the limits, a server that hangs would keep the user waiting for three minutes."""
     from langchain_groq import ChatGroq
 
     if not has_key():
         raise MissingKey("GROQ_API_KEY is not set. Copy .env.example to .env and add your key.")
-    # Without the limits, a server that hangs would keep the user waiting for three minutes.
-    return ChatGroq(model=chat_model_name(), temperature=0, api_key=os.environ["GROQ_API_KEY"], timeout=20, max_retries=1)
+    return ChatGroq(
+        model=chat_model_name(),
+        temperature=0,
+        api_key=os.environ["GROQ_API_KEY"],
+        timeout=timeout,
+        max_retries=max_retries,
+        max_tokens=MAX_ANSWER_TOKENS,
+    )
+
+
+def load_search_models() -> None:
+    """Load everything that the first question needs, so that a failed download shows up at the upload."""
+    get_embeddings_model()
+    if search_mode() == "rerank":
+        get_reranker()
 
 
 def get_embeddings_model():
     """Runs on this computer. The first call downloads the model (90 MB)."""
-    with _loading:
-        return _load_embeddings_model()
+    return _load(_load_embeddings_model)
 
 
 def get_reranker():
     """Reads question and text together. Slower than vectors, so it only sorts the best candidates."""
+    return _load(_load_reranker)
+
+
+def _load(loader):
     with _loading:
-        return _load_reranker()
+        try:
+            return loader()
+        except Exception as error:  # no internet, no space, a broken file
+            raise SearchModelMissing from error
 
 
 @lru_cache(maxsize=1)

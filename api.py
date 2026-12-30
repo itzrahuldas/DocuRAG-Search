@@ -101,6 +101,10 @@ def upload(file: UploadFile) -> Document:
         chunks = process_uploaded_pdf(data, name)
     except UnreadablePdf as error:
         raise HTTPException(422, str(error)) from error
+    try:
+        models.load_search_models()
+    except models.SearchModelMissing as error:
+        raise HTTPException(503, str(error)) from error
     index = DocumentIndex(chunks)
     document_id = uuid.uuid4().hex
     with lock:

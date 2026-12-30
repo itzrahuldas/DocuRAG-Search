@@ -5,6 +5,7 @@ from conftest import FakeModel
 from fastapi.testclient import TestClient
 
 import api
+from src import models
 
 
 @pytest.fixture
@@ -65,6 +66,14 @@ def test_a_huge_upload_is_refused_before_it_is_read(client):
     headers = {"Content-Type": "multipart/form-data; boundary=x", "Content-Length": str(500 * 1024 * 1024)}
     assert client.post("/documents", content=body(), headers=headers).status_code == 413
     assert client.post("/documents", content=body(), headers={"Transfer-Encoding": "chunked"}).status_code == 411
+
+
+def test_a_failed_download_of_a_search_model_is_a_503(client, handbook, monkeypatch):
+    monkeypatch.setattr("src.models.get_reranker", lambda: (_ for _ in ()).throw(models.SearchModelMissing()))
+    response = upload(client, handbook)
+    assert response.status_code == 503 and "needs the internet" in response.json()["detail"]
+    monkeypatch.setenv("SEARCH_MODE", "vector")  # this mode doesn't need the model
+    assert upload(client, handbook).status_code == 201
 
 
 def test_a_deleted_document_is_gone(client, handbook):
