@@ -21,11 +21,10 @@ from src.ingestion import process_uploaded_pdf
 from src.search import MODES, DocumentIndex
 
 FOLDER = Path(__file__).resolve().parent
-K = 4  # passages that the language model gets
-CHUNK_SIZE, CHUNK_OVERLAP = 350, 50  # smaller than in the app, because the pages of the sample are short
+K = 4  # half of what the app sends, because the handbook is short
 # Mean reciprocal rank, a little below the measured values. The floor of rerank is above the result of hybrid,
 # so that a re-ranking step that does nothing is noticed.
-FLOORS = {"vector": 0.85, "hybrid": 0.92, "rerank": 0.98}
+FLOORS = {"vector": 0.88, "hybrid": 0.94, "rerank": 0.98}
 
 
 def sample_pdf() -> bytes:
@@ -80,10 +79,10 @@ def main(arguments: list[str] | None = None) -> int:
     command = parser.parse_args(arguments).command
 
     questions = read_questions()
-    index = DocumentIndex(process_uploaded_pdf(sample_pdf(), "handbook.pdf", CHUNK_SIZE, CHUNK_OVERLAP))
+    index = DocumentIndex(process_uploaded_pdf(sample_pdf(), "handbook.pdf"))
     results = evaluate(index, questions)
 
-    print(f"{len(questions)} questions, {len(index.chunks)} chunks of at most {CHUNK_SIZE} characters\n")
+    print(f"{len(questions)} questions, {len(index.chunks)} chunks\n")
     print(f"| Search | Right page first | Right page in the top {K} | Mean reciprocal rank | Median time |")
     print("|---|---:|---:|---:|---:|")
     for mode, result in results.items():

@@ -1,25 +1,23 @@
 {
   "vector": {
-    "right_page_first": 0.75,
+    "right_page_first": 0.8125,
     "right_page_in_top_k": 1.0,
-    "mean_reciprocal_rank": 0.875,
-    "median_ms": 15.6,
+    "mean_reciprocal_rank": 0.906,
+    "median_ms": 10.6,
     "missed": []
   },
   "hybrid": {
     "right_page_first": 0.9375,
-    "right_page_in_top_k": 0.9375,
-    "mean_reciprocal_rank": 0.948,
-    "median_ms": 15.1,
-    "missed": [
-      "s05"
-    ]
+    "right_page_in_top_k": 1.0,
+    "mean_reciprocal_rank": 0.969,
+    "median_ms": 10.6,
+    "missed": []
   },
   "rerank": {
     "right_page_first": 1.0,
     "right_page_in_top_k": 1.0,
     "mean_reciprocal_rank": 1.0,
-    "median_ms": 224.0,
+    "median_ms": 235.2,
     "missed": []
   }
 }

@@ -56,6 +56,6 @@ def test_a_reranker_that_does_nothing_is_below_its_floor():
 
 
 def test_the_evaluation_uses_a_real_pdf():
-    chunks = process_uploaded_pdf(evaluate.sample_pdf(), "handbook.pdf", evaluate.CHUNK_SIZE, evaluate.CHUNK_OVERLAP)
+    chunks = process_uploaded_pdf(evaluate.sample_pdf(), "handbook.pdf")
     index = DocumentIndex(chunks, WordEmbeddings())
     assert index.search("E-44 brake", "hybrid", k=1)[0].metadata["page"] == 4
