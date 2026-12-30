@@ -1,0 +1,80 @@
+Northwick Hill Observatory
+Volunteer handbook
+
+Northwick Hill is an invented place. This text was written for tests, so nobody has to share a real document. The observatory is run by a small association. Two employees look after the building, and about forty volunteers guide visitors, clean the instruments and keep the records.
+
+New volunteers start with three evenings next to an experienced guide. After the third evening the guide signs the blue card. Without a signed blue card nobody may open the dome alone. The card is valid for two years and is renewed at the spring meeting.
+
+If you can't come to a shift, tell the shift planner by noon of the same day. The planner's phone is staffed from ten to six. A message in the group chat does not count, because not everybody reads it.
+=====
+Opening hours and tickets
+
+The exhibition is open from Wednesday to Sunday, from eleven to five. The last visitors enter at half past four. On public holidays it stays closed, except on Easter Monday.
+
+Observation evenings take place every Friday from October to March, starting at eight. In April and September they start at nine. From May to August there are none, because it doesn't get dark early enough.
+
+A ticket for the exhibition costs 7 euros, reduced 4 euros. The observation evening costs 12 euros and includes the exhibition of the same day. Children under six are free. School classes pay 60 euros per class, whatever the number of pupils, and must book two weeks ahead.
+
+Tickets for an evening that is cancelled because of clouds stay valid for twelve months. The money is not paid back.
+=====
+The main telescope
+
+The main telescope is a reflector with a mirror of 62 centimetres. It was built in 1974 and got a new drive in 2016. The old drive stands in the entrance hall.
+
+Before opening the dome, look at the wind display next to the door. Above 45 kilometres per hour the dome stays shut. Rain, snow and fog also mean that it stays shut, even if visitors have paid.
+
+Point the telescope to the parking position before you close: azimuth 180, altitude 5 degrees. Then put on the front cover and switch the drive off at the red switch. If the drive is left on, the motor runs warm, and in 2019 this burned a cable.
+
+Never clean the mirror yourself. A company does this every three years. Dust on the mirror disturbs less than scratches do.
+=====
+Error messages of the drive
+
+The control panel shows a code when the drive stops. Write every code into the logbook, with date and time.
+
+E-12: The dome door is not closed completely. Close it and press reset.
+E-17: The telescope has reached the end of its range. Turn it back by hand, at least ten degrees, and press reset.
+E-21: The motor is too warm. Switch the drive off for thirty minutes. If the code comes back on the same evening, stop the observation.
+E-30: The control panel has lost the time signal. The telescope still moves, but it no longer finds objects by itself. Restart the panel.
+E-44: The brake does not release. Do not press reset. Call the technician.
+
+The technician's number is on the inside of the cabinet door. Outside working hours use it only for E-44.
+=====
+Safety in the building
+
+The emergency exits are at the north stairs and behind the lecture room. They must never be blocked by chairs or bags. The meeting point is the car park at the lower gate, not the terrace.
+
+The building holds at most 85 people, the dome at most 18. Count the visitors at the door of the dome. A second group waits in the lecture room.
+
+A first aid kit hangs in the workshop and another one in the ticket office. The defibrillator is in the entrance hall, next to the old drive. After using any of them, tell the office on the next working day, so that it can be refilled.
+
+White light ruins night vision for about twenty minutes. In the dome, use only the red lamps. They hang on a hook left of the door and are charged on Mondays.
+=====
+Money and expenses
+
+The ticket office closes its till every evening. Two people count the money and sign the sheet. The cash goes into the safe, never into a drawer. If the difference is more than 5 euros, note the reason.
+
+Volunteers get back what they spend on public transport, up to 15 euros per shift. For a car it is 0.30 euros per kilometre, but only if no bus runs after the shift. Hand in the receipts within six weeks. Later ones are not paid.
+
+Purchases for the workshop up to 50 euros need no permission. Up to 300 euros, ask the treasurer. Everything above is decided by the board, which meets on the first Tuesday of the month.
+
+Donations go into the box at the exit. For a donation of more than 100 euros, the treasurer writes a receipt.
+=====
+Groups, schools and parties
+
+A guided tour takes 75 minutes and has at most 25 guests per guide. For bigger groups, plan a second guide. Tours are offered in English and German. For French, ask Ms Okafor at least ten days before.
+
+School classes get a different programme. It takes 120 minutes, includes the sundial workshop and needs two volunteers. The teacher stays with the class the whole time.
+
+Birthday parties for children from eight to twelve are possible on Saturdays. They cost 90 euros for up to ten children. Cake may be eaten in the lecture room, but not in the exhibition.
+
+Drones may not take off on the grounds. For filming, the board gives a written permission.
+=====
+Records and data
+
+Every observation gets an entry in the logbook: date, start and end, names of the guides, number of visitors, weather, and codes of the drive. The logbook stays in the dome. Full books go into the archive in the cellar and are kept for ten years.
+
+Photos taken with the camera of the telescope belong to the association. They are saved on the archive computer in a folder named after the date. Volunteers may use them privately, and in public with the note "Northwick Hill Observatory".
+
+We store names, addresses and phone numbers of volunteers in the office only. When someone leaves, the data is deleted after one year. Photos of visitors need their permission, for children that of the parents.
+
+The password of the archive computer changes every January. Ask the office, don't write it into the logbook.
