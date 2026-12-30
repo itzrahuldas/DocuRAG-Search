@@ -30,3 +30,6 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Downloaded by evals/public.py
+evals/public/documents/
