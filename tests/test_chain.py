@@ -1,5 +1,6 @@
 import groq
 import httpx
+import ollama
 import pytest
 from conftest import FakeModel, WordEmbeddings
 
@@ -173,6 +174,36 @@ def test_the_model_name_comes_from_the_environment(monkeypatch):
     model = models.get_chat_model()
     assert model.model_name == "openai/gpt-oss-20b"
     assert model.request_timeout == 20 and model.max_retries == 1 and model.temperature < 0.01
+
+
+def test_a_local_model_needs_no_key(monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", " Ollama ")
+    assert models.setup_problem() is None
+    model = models.get_chat_model()
+    assert type(model).__name__ == "ChatOllama" and model.model == models.chat_model_name() == "qwen3.5:4b"
+    assert model.temperature == 0 and model.num_ctx == 8192
+    monkeypatch.setenv("OLLAMA_MODEL", "gemma4:e2b")
+    assert models.get_chat_model().model == "gemma4:e2b"
+
+
+def test_an_unknown_provider_is_explained(monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "magic")
+    with pytest.raises(ValueError, match="groq, ollama"):
+        models.provider()
+
+
+@pytest.mark.parametrize(
+    ("error", "part"),
+    [
+        (ConnectionError("Failed to connect to Ollama"), "ollama serve"),
+        (ollama.ResponseError("model not found", 404), "ollama pull qwen3.5:4b"),
+        (httpx.ReadTimeout("slow"), "did not answer"),
+    ],
+)
+def test_problems_with_ollama_are_explained(monkeypatch, error, part):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    assert part in models.explain(error)
+    assert isinstance(error, models.MODEL_ERRORS)
 
 
 @pytest.mark.parametrize("key", [None, "", "your_groq_api_key_here"])

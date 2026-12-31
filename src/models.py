@@ -1,19 +1,21 @@
-"""The models this app uses: chat (Groq), embeddings and re-ranking (both local)."""
+"""The models this app uses: chat (Groq or, on this computer, Ollama), embeddings and re-ranking (both local)."""
 
 import os
 from functools import lru_cache
 from threading import Lock
 
 import groq
+import httpx
+import ollama
 from dotenv import load_dotenv
 
 load_dotenv()
 
-DEFAULT_CHAT_MODEL = "openai/gpt-oss-120b"  # list of current models: https://console.groq.com/docs/models
+# Lists of current models: https://console.groq.com/docs/models and https://ollama.com/library
+DEFAULT_CHAT_MODELS = {"groq": "openai/gpt-oss-120b", "ollama": "qwen3.5:4b"}
 DEFAULT_SEARCH_MODE = "rerank"  # found the most answers, see evals/public.py
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
-
 
 MAX_ANSWER_TOKENS = 4000  # also counts the thinking of the model, and limits what one answer can cost
 SEARCH_MODES = ("vector", "hybrid", "rerank")
@@ -35,8 +37,17 @@ class SearchModelMissing(RuntimeError):
         super().__init__("A search model could not be loaded. The first use needs the internet. Try again.")
 
 
+# Everything that can go wrong between this app and the language model. Ollama's client raises ConnectionError.
+MODEL_ERRORS = (NoAnswer, groq.GroqError, ollama.ResponseError, httpx.HTTPError, ConnectionError)
+
+
 def explain(error: Exception) -> str:
     """A message for the user. The original one can hold details of the Groq account."""
+    if provider() == "ollama":
+        if isinstance(error, ConnectionError):
+            return "Ollama is not running. Start it with: ollama serve"
+        if isinstance(error, ollama.ResponseError) and error.status_code == 404:
+            return f"Ollama does not have this model yet. Get it with: ollama pull {chat_model_name()}"
     if isinstance(error, groq.RateLimitError):
         return "The limit of your Groq account is reached. Wait a minute and ask again."
     if isinstance(error, (groq.AuthenticationError, groq.PermissionDeniedError)):
@@ -46,8 +57,15 @@ def explain(error: Exception) -> str:
     return "The language model did not answer. Try again in a minute."
 
 
+def provider() -> str:
+    name = os.getenv("CHAT_PROVIDER", "").strip().lower() or "groq"
+    if name not in DEFAULT_CHAT_MODELS:
+        raise ValueError(f"CHAT_PROVIDER is '{name}'. Use one of: {', '.join(DEFAULT_CHAT_MODELS)}")
+    return name
+
+
 def chat_model_name() -> str:
-    return os.getenv("GROQ_MODEL") or DEFAULT_CHAT_MODEL
+    return os.getenv(f"{provider().upper()}_MODEL") or DEFAULT_CHAT_MODELS[provider()]
 
 
 def search_mode() -> str:
@@ -57,16 +75,30 @@ def search_mode() -> str:
     return mode
 
 
-def has_key() -> bool:
-    return os.getenv("GROQ_API_KEY", "") not in ("", "your_groq_api_key_here")
+def setup_problem() -> str | None:
+    if provider() == "groq" and os.getenv("GROQ_API_KEY", "") in ("", "your_groq_api_key_here"):
+        return "GROQ_API_KEY is not set. Copy .env.example to .env and add your key, or set CHAT_PROVIDER=ollama."
+    return None
 
 
 def get_chat_model(timeout: float = 20, max_retries: int = 1):
     """Without the limits, a server that hangs would keep the user waiting for three minutes."""
+    if problem := setup_problem():
+        raise MissingKey(problem)
+    if provider() == "ollama":
+        from langchain_ollama import ChatOllama
+
+        # The first answer also loads the model, which can take more than a minute.
+        return ChatOllama(
+            model=chat_model_name(),
+            temperature=0,
+            reasoning=False,  # with thinking, a small model needs far too long for a chat
+            num_ctx=8192,  # room for the passages, the earlier messages and the answer
+            num_predict=1000,
+            client_kwargs={"timeout": 180},
+        )
     from langchain_groq import ChatGroq
 
-    if not has_key():
-        raise MissingKey("GROQ_API_KEY is not set. Copy .env.example to .env and add your key.")
     return ChatGroq(
         model=chat_model_name(),
         temperature=0,

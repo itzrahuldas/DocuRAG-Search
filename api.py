@@ -1,8 +1,8 @@
 """The same question answering as an HTTP API. Run: uvicorn api:app
 
 Documents live in memory only: at most MAX_DOCUMENTS, the oldest is dropped first. There is no login. An ID
-is a random number that nobody can guess, but anyone who reaches the server can upload and spend your Groq
-quota. Keep it on your own computer, or put a login in front of it. Answers are plain text from a language
+is a random number that nobody can guess, but anyone who reaches the server can upload and use your
+language model. Keep it on your own computer, or put a login in front of it. Answers are plain text from a language
 model: don't show them as HTML or Markdown without removing links and pictures.
 """
 
@@ -14,7 +14,6 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
-from groq import GroqError
 from pydantic import BaseModel, Field, StringConstraints
 
 from src import models
@@ -124,7 +123,7 @@ def ask(
     history = [message.model_dump() for message in question.history]
     try:
         result = ask_question(index, question.question, history, model=model)
-    except (GroqError, models.NoAnswer) as error:
+    except models.MODEL_ERRORS as error:
         logging.getLogger("docurag").exception("The question failed")
         raise HTTPException(502, models.explain(error)) from error
     sources = [Source(page=source.metadata["page"], text=source.page_content) for source in result["sources"]]

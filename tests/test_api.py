@@ -98,6 +98,18 @@ def test_a_failing_model_is_a_502_without_details(client, model, handbook):
     assert response.status_code == 502 and "secret" not in response.text
 
 
+def test_a_stopped_ollama_is_a_502_with_advice(client, model, handbook, monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+
+    def fail(messages):
+        raise ConnectionError("Failed to connect")
+
+    model.invoke = fail
+    path = f"/documents/{upload(client, handbook).json()['document_id']}/questions"
+    response = client.post(path, json={"question": "How many days?"})
+    assert response.status_code == 502 and "ollama serve" in response.json()["detail"]
+
+
 def test_a_missing_key_is_a_503(handbook):
     client = TestClient(api.app)
     document_id = upload(client, handbook).json()["document_id"]

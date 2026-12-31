@@ -53,8 +53,8 @@ def main() -> None:
     st.session_state.setdefault("file_id", None)
 
     st.title("Chat with your PDF")
-    if not models.has_key():
-        st.error("GROQ_API_KEY is missing. Copy .env.example to .env and add your key.")
+    if problem := models.setup_problem():
+        st.error(problem)
 
     with st.sidebar:
         uploaded_file = st.file_uploader("Upload a PDF", type=["pdf"], help="At most 50 MB, with real text (not a scan)")
@@ -63,7 +63,8 @@ def main() -> None:
         elif not uploaded_file and st.session_state.file_id:
             st.session_state.update(index=None, file_id=None, messages=[])
         st.caption("Your document stays in this session's memory. It is gone when you close the page.")
-        st.caption(f"Model: {models.chat_model_name()}. Search: {models.search_mode()}.")
+        where = "runs on this computer" if models.provider() == "ollama" else "runs at Groq"
+        st.caption(f"Model: {models.chat_model_name()}, {where}. Search: {models.search_mode()}.")
 
     if not st.session_state.index:
         st.info("Upload a PDF in the sidebar to start.")

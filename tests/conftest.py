@@ -73,5 +73,6 @@ def no_real_models(monkeypatch):
     monkeypatch.setattr("src.models.get_embeddings_model", WordEmbeddings)
     monkeypatch.setattr("src.models.get_reranker", WordReranker)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    for name in ("GROQ_MODEL", "CHAT_PROVIDER", "OLLAMA_MODEL", "OLLAMA_HOST"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.delenv("SEARCH_MODE", raising=False)

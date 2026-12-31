@@ -116,5 +116,11 @@ def test_a_failed_call_does_not_break_the_chat(model, handbook):
     assert app.session_state["messages"] == []
 
 
+def test_the_app_starts_without_a_key_when_the_model_is_local(monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    app = open_app()
+    assert not app.error and any("runs on this computer" in caption.value for caption in app.caption)
+
+
 def test_a_missing_key_is_explained(handbook):
     assert "GROQ_API_KEY" in open_app().error[0].value
