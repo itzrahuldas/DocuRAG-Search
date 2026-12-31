@@ -168,6 +168,12 @@ def test_the_price_is_right():
     assert answers.cost("openai/gpt-oss-120b", 6_000, models.MAX_ANSWER_TOKENS) < answers.RESERVE
 
 
+def test_a_local_model_costs_nothing_and_needs_no_limit(small_evaluation, monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    assert answers.main(["run"]) == 0
+    assert {(row["model"], row["cost"]) for row in answers.read_answers()} == {("qwen3.5:4b", 0.0)}
+
+
 def test_a_run_saves_every_answer_and_continues_where_it_stopped(small_evaluation):
     price = answers.cost("openai/gpt-oss-120b", 1000, 100)
     with pytest.raises(SystemExit, match="limit is"):
@@ -254,6 +260,38 @@ def test_judging_skips_refusals_and_survives_an_error(small_evaluation, monkeypa
     assert rows[0]["judge_error"] == "RuntimeError" and rows[2]["judge_cost"] == pytest.approx(0.001)
     assert all("Page 1" in "".join(passages) and "Page 2" in "".join(passages) for passages in seen)
     assert "1.00 (1 judged)" in answers.table()
+
+
+def test_the_judge_is_checked_with_right_and_wrong_answers(small_evaluation, monkeypatch, tmp_path):
+    names = {"wrong_answers": [{"id": "q1", "answer": "30 days."}]}
+    read = answers.read_questions
+    monkeypatch.setattr(answers, "read_questions", lambda name="questions": names.get(name) or read(name))
+    monkeypatch.setattr(answers, "JUDGE_CHECK", tmp_path / "check.json")
+    known = answers.read_questions()[0]
+    known["answer"] = "24 days."
+    seen = []
+
+    def fake_ragas(model, budget):
+        async def faithfulness(question, answer, passages):
+            seen.append(answer)
+            assert "24 days of leave" in passages[0]
+            return 1.0  # a judge that likes everything
+
+        return faithfulness
+
+    monkeypatch.setattr(answers, "ragas_faithfulness", fake_ragas)
+    answers.check_judge(limit=1)
+    answers.check_judge(limit=1)  # nothing is asked twice
+    assert seen == ["24 days.", "30 days."]
+    rows = json.loads((tmp_path / "check.json").read_text(encoding="utf-8"))
+    assert "accepts 1 of 1 right answers and rejects 0 of 1 wrong ones" in answers.judge_quality(rows, rows[0]["judge"])
+
+
+def test_every_wrong_answer_is_really_wrong():
+    questions = {question["id"]: question for question in public.read_questions()}
+    wrong = public.read_questions("wrong_answers")
+    assert len(wrong) == 20
+    assert not [entry["id"] for entry in wrong if answers.states(entry["answer"], questions[entry["id"]])]
 
 
 def test_an_unknown_price_stops_before_the_first_call(small_evaluation, monkeypatch):
