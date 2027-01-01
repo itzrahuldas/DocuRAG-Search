@@ -4,11 +4,32 @@
 
 Ask questions about a PDF and get short answers that name the page they come from.
 
-It works in two ways: as a chat in the browser (Streamlit) and as an HTTP API (FastAPI). The search runs on your computer. Only the question, the earlier messages and the passages that were found go to a language model at [Groq](https://groq.com).
+It works in two ways: as a chat in the browser (Streamlit) and as an HTTP API (FastAPI). The answers come from a language model of your choice: a free one on your own computer ([Ollama](https://ollama.com)), so that your document never leaves it, or a larger one in the cloud ([Groq](https://groq.com)).
+
+![A chat about a NIST guide, answered by a model on the same laptop](assets/demo.jpg)
+
+## How good are the answers?
+
+I asked 50 questions about three public documents, and 6 more that the documents can't answer. The answers come from `qwen3.5:4b`, a free model that runs on a laptop graphics card with 6 GB:
+
+| Search | Right facts | Names a right page | Admits it doesn't know | Median time | Cost |
+|---|---:|---:|---:|---:|---:|
+| Vectors (`vector`) | 41 of 50 | 40 of 50 | 6 of 6 | 1.3 s | $0 |
+| Vectors and words (`hybrid`) | 46 of 50 | 44 of 50 | 6 of 6 | 1.4 s | $0 |
+| The same, then sorted by a second model (`rerank`, used by the app) | **46 of 50** | **47 of 50** | 6 of 6 | 1.8 s | $0 |
+
+`python -m evals.answers table` prints these numbers.
+
+- **Right facts:** the answer holds the key facts of the reference answer. This is a simple pattern check. Reading the 50 answers of the last row confirms it, with three doubtful cases: two count as right although a part of the answer is wrong (`a14`, `z02`), and one counts as wrong although it can be defended (`a05`).
+- **Supported by the document:** for 49 of the 50 answers of the last row, the passages support every statement (RAGAS faithfulness, 0.995 on average). The judge is another local model, `granite4.1:8b`. I tested it first: it accepted 20 of 20 right answers and rejected 20 of 20 wrong ones.
+- **That score is too kind.** It only asks whether a statement stands in the passages, not whether it answers the question. The wrong answer in the next point got full marks.
+- **Mistakes look confident.** Asked about regular taxis, the model gives the number for black cabs, with a page. Check the page before you rely on an answer.
+
+All answers are in [`evals/results/answers.json`](evals/results/answers.json). [How the searches were compared](#how-the-searches-were-compared) describes the questions and the limits.
 
 ## Which search finds the answer?
 
-I compared three searches on 50 questions about three public documents with 260 pages: two NIST guides and a UK methodology paper on emission factors.
+The same 50 questions, without a language model. The documents have 260 pages: two NIST guides and a UK methodology paper on emission factors.
 
 | Search | Answer found | Right page first | Median search time |
 |---|---:|---:|---:|
@@ -16,7 +37,7 @@ I compared three searches on 50 questions about three public documents with 260 
 | Vectors and words (`hybrid`) | 45 of 50 | 31 of 50 | 13 ms |
 | The same, then sorted by a second model (`rerank`) | 47 of 50 | 39 of 50 | 353 ms |
 
-"Answer found" means that the text with the answer is among the passages that the language model gets. The time is that of the search alone, on the processor of a laptop, without a graphics card. Re-ranking found the most answers at every chunk size I tried, so the app uses it. That is a good sign, not proof: see [how it was measured](#how-the-searches-were-compared).
+"Answer found" means that the text with the answer is among the passages that the language model gets. The time is that of the search alone, on the processor of a laptop, without using its graphics card. Re-ranking found the most answers at every chunk size I tried, so the app uses it. That is a good sign, not proof: see [how it was measured](#how-the-searches-were-compared).
 
 ## What it does
 
@@ -30,7 +51,7 @@ I compared three searches on 50 questions about three public documents with 260 
 ```
 PDF → text per page → chunks with page numbers → search index (in memory)
                                                         ↓
-question + earlier messages → full question → the 8 best chunks → Groq → answer with pages
+question + earlier messages → full question → the 8 best chunks → language model → answer with pages
 ```
 
 The search has three modes, set with `SEARCH_MODE`:
@@ -70,13 +91,24 @@ The vector model reads only the first 256 tokens of a chunk, which holds back th
 - The lead over `hybrid` (3 to 1) and the choice of 500 over 1,000 characters (2 to 0) could be chance.
 - Nine settings were compared on the same 50 questions, so expect a little less on other documents.
 
-**Not measured yet:** the answers of the language model. `evals/answers.py` is ready for that. It checks key facts, pages, faithfulness (with RAGAS), time and cost, but it needs a Groq key.
+**The answers** are measured with these commands. With Ollama they cost nothing. For Groq, add a spending limit, for example `--limit 2`.
+
+```
+python -m evals.answers run
+pip install -r requirements-eval.txt
+ollama pull granite4.1:8b
+python -m evals.answers check-judge
+python -m evals.answers judge --search rerank
+python -m evals.answers table
+```
+
+Start Ollama with the setting `OLLAMA_CONTEXT_LENGTH=8192`, otherwise long passages may be cut off for the judge (`granite4.1:8b`, 5.3 GB). `check-judge` keeps finished verdicts, so delete `evals/results/judge_check.json` first if you want to repeat it.
 
 A second, small set runs in CI on every change: 16 questions about an invented handbook (`python -m evals.evaluate check`). It is there to notice mistakes, not to compare.
 
 ## Run it
 
-You need Python 3.11 and a free [Groq key](https://console.groq.com/keys).
+You need Python 3.11.
 
 ```
 git clone https://github.com/itzrahuldas/DocuRAG-Search.git
@@ -87,11 +119,16 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-Then put your key into `.env`. On macOS or Linux use `source .venv/bin/activate` and `cp .env.example .env`. On Linux, this avoids several gigabytes of GPU files:
+On macOS or Linux use `source .venv/bin/activate` and `cp .env.example .env`. On Linux, this avoids several gigabytes of GPU files:
 
 ```
 pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 ```
+
+Now choose who answers, in the file `.env`:
+
+- **Your own computer:** install [Ollama](https://ollama.com), run `ollama pull qwen3.5:4b` (3.3 GB), and set `CHAT_PROVIDER=ollama`. It needs no key. A graphics card with 6 GB is enough. The first answer can take a minute, because the model has to be loaded.
+- **Groq:** put a [Groq key](https://console.groq.com/keys) into `GROQ_API_KEY`.
 
 **Chat:** `streamlit run app.py`, then open http://localhost:8501. The first upload downloads the two search models (90 MB each).
 
@@ -106,14 +143,16 @@ with open("your.pdf", "rb") as file:
 answer = httpx.post(
     f"{api}/documents/{document['document_id']}/questions",
     json={"question": "What is this document about?"},
-    timeout=60,
+    timeout=240,  # the first answer of a local model is slow
 )
 print(answer.json())
 ```
 
 | Setting in `.env` | Meaning | Default |
 |---|---|---|
-| `GROQ_API_KEY` | your key | none |
+| `CHAT_PROVIDER` | `groq` or `ollama` | `groq` |
+| `OLLAMA_MODEL` | any [Ollama model](https://ollama.com/library) that runs on your computer | `qwen3.5:4b` |
+| `GROQ_API_KEY` | your key, only for Groq | none |
 | `GROQ_MODEL` | any [current Groq model](https://console.groq.com/docs/models) | `openai/gpt-oss-120b` |
 | `SEARCH_MODE` | `vector`, `hybrid` or `rerank` | `rerank` |
 
@@ -146,5 +185,5 @@ The tests use a fake language model, so they need no key and no network. The sec
 - An answer that needs facts from many pages can miss some, because the model sees only 8 short passages.
 - There is no login. The chat and the API are only reachable from your own computer. Put a login in front before you change that.
 - The API keeps the last 20 documents in memory. They are gone after a restart.
-- Your question and the found passages are sent to Groq. Don't use it for documents that must not leave your computer.
+- With Groq, your question and the found passages leave your computer. For confidential documents, use Ollama on your own computer. The chat shows where the model runs.
 - A PDF can hold hidden instructions for the model. The prompt tells the model to ignore them, and the chat loads no pictures from answers and shows every link with its full address. Neither is a guarantee.

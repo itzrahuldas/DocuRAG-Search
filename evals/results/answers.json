@@ -1,0 +1,2968 @@
+[
+ {
+  "mode": "vector",
+  "id": "a01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document states that evaluations of the AI RMF's effectiveness, including reviews conducted in conjunction with the AI community, \"will be part of future NIST activities.\" It does not specify a particular date or timeline for when this formal review will occur.\n\nI don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 2.27,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The first digit represents the generation of the AI RMF and its companion documents, changing only with major revisions [page 3].",
+  "pages": [
+   3
+  ],
+  "cited": true,
+  "seconds": 1.2,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, the Framework is intended to be voluntary. [page 7]",
+  "pages": [
+   7
+  ],
+  "cited": true,
+  "seconds": 0.96,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the context of the AI RMF, risk refers to the composite measure of an event's probability of occurring and the magnitude or degree of the consequences of the corresponding event. [page 9]",
+  "pages": [
+   9
+  ],
+  "cited": true,
+  "seconds": 1.4,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document states that risk tolerance is highly contextual, application- and use-case-specific, and can be influenced by policies, norms, AI system owners, organizations, industries, communities, or policy makers. It also notes that risk tolerances are likely to change over time as AI systems, policies, and norms evolve. [page 12]",
+  "pages": [
+   12
+  ],
+  "cited": true,
+  "seconds": 2.1,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The provided excerpts do not contain specific instructions on what to do with a system that is *already* causing severe harm; they focus on prevention, design practices, risk management approaches, and the need for human intervention when errors cannot be detected or corrected.\n\nI don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.99,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The name for the risk that remains after treatment is **residual risk**.\n\n[page 13]",
+  "pages": [
+   13
+  ],
+  "cited": true,
+  "seconds": 1.08,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Valid & Reliable is the base for all other trustworthiness characteristics [page 17].",
+  "pages": [
+   17
+  ],
+  "cited": true,
+  "seconds": 1.02,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Explainability answers the question of \"how\" a decision was made in the system. Interpretability answers the question of \"why\" a decision was made by the system and its meaning or context to the user. [page 22]",
+  "pages": [
+   22
+  ],
+  "cited": true,
+  "seconds": 1.64,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The three major categories of AI bias identified for management are systemic, computational and statistical, and human-cognitive [page 23].",
+  "pages": [
+   23
+  ],
+  "cited": true,
+  "seconds": 1.19,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.9,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "MANAGE 4.3 requires that incidents and errors be communicated to relevant AI actors, including affected communities, and that processes for tracking these events and responsibilities be consistent with related policies, procedures, and agreements.\n\n[page 38] [page 28]",
+  "pages": [
+   28,
+   38
+  ],
+  "cited": true,
+  "seconds": 16.19,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A **Current Profile** indicates how AI is currently being managed and the related risks in terms of current outcomes, whereas a **Target Profile** indicates the outcomes needed to achieve desired or target AI risk management goals. Comparing these two likely reveals gaps that need to be addressed to meet AI risk management objectives. [page 38]",
+  "pages": [
+   38
+  ],
+  "cited": true,
+  "seconds": 2.12,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, the document states that AI actors involved in building and using models should be separated from those verifying and validating them as a best practice. [page 5]",
+  "pages": [
+   5
+  ],
+  "cited": true,
+  "seconds": 1.35,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Some AI systems, such as models used to improve video compression, may not require human oversight. [page 45]",
+  "pages": [
+   45
+  ],
+  "cited": true,
+  "seconds": 1.16,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The older guidance does not comprehensively address security concerns related to evasion, model extraction, or membership inference. [page 44]",
+  "pages": [
+   44
+  ],
+  "cited": true,
+  "seconds": 1.19,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "a17",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "AI systems may require more frequent maintenance because they are trained on data that can change over time (data drift), and these changes in the data, model, or concept can affect system functionality. [page 43]",
+  "pages": [
+   43
+  ],
+  "cited": true,
+  "seconds": 1.6,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the airport passenger screening model described, the **boarding area** stands for the zone of implicit trust. This is where all individuals (passengers, employees, crew) are considered trusted after passing through the security checkpoint.\n\n[page 14]",
+  "pages": [
+   14
+  ],
+  "cited": true,
+  "seconds": 1.73,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Access to individual enterprise resources is granted on a per-session basis. [page 15]",
+  "pages": [
+   15
+  ],
+  "cited": true,
+  "seconds": 0.99,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The **policy engine** makes the decision to grant, deny, or revoke access to a resource. [page 18]",
+  "pages": [
+   18
+  ],
+  "cited": true,
+  "seconds": 1.14,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The policy administrator (PA) is responsible for establishing and/or shutting down the communication path between a subject and a resource via commands to relevant policy enforcement points (PEPs). It also generates any session-specific authentication, token, or credential used by a client to access an enterprise resource. The PA relies on the decision of the policy engine (PE) to ultimately allow or deny a session. [page 18]",
+  "pages": [
+   18
+  ],
+  "cited": true,
+  "seconds": 2.42,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The provided excerpts do not name three specific approaches to a zero trust architecture; they discuss principles, tenets, deployment models, and use cases but do not list distinct \"approaches.\"\n\nI don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.77,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The main benefit of the resource portal model is that a software component does not need to be installed on all client devices. [page 25]",
+  "pages": [
+   25
+  ],
+  "cited": true,
+  "seconds": 1.2,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Running applications in sandboxes requires enterprises to maintain these sandboxed applications for all assets, which may not provide full visibility into client assets. Additionally, the enterprise must ensure each sandboxed application is secure, a task that may require more effort than simply monitoring devices [page 26].",
+  "pages": [
+   26
+  ],
+  "cited": true,
+  "seconds": 1.81,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Criteria-based trust algorithms grant access only if a specific set of qualified attributes are met independently for each resource, whereas score-based trust algorithms compute a confidence level by combining values from multiple data sources using enterprise-configured weights, granting access if the score exceeds a threshold. [page 28]",
+  "pages": [
+   28
+  ],
+  "cited": true,
+  "seconds": 1.85,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the example of the HR department, suddenly exceeding **100** employee records in a typical workday would trigger an alert.\n\n[page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.29,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.85,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, remote employees do not necessarily have to go through a company VPN to use email in the cloud. The document states that employees can access necessary data resources through a web gateway without having to establish a VPN or similar connection [page 35]. Additionally, it notes that enterprise clients can request cloud services directly, with policies enforced by Policy Enforcement Points (PEPs) rather than via a traditional perimeter approach [page 48].",
+  "pages": [
+   35,
+   48
+  ],
+  "cited": true,
+  "seconds": 2.48,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "From encrypted traffic that cannot be decrypted, machine learning techniques can analyze it to detect active attackers or possible malware, categorize traffic as valid or possibly malicious, and subject it to remediation. [page 39] Metadata such as source and destination addresses can also be collected and logged. [page 38]",
+  "pages": [
+   38,
+   39
+  ],
+  "cited": true,
+  "seconds": 2.06,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Proprietary data formats can lock an enterprise into a subset of providers due to interoperability issues, making migration to a new provider extremely costly or requiring a long transition program if one provider has a security issue or disruption. [page 39]",
+  "pages": [
+   39
+  ],
+  "cited": true,
+  "seconds": 1.69,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "TIC 3.0 has been updated to accommodate cloud services and mobile devices [page 42].",
+  "pages": [
+   42
+  ],
+  "cited": true,
+  "seconds": 1.12,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "EINSTEIN (NCPS) is an integrated system-of-systems that delivers intrusion detection, advanced analytics, information sharing, and intrusion prevention capabilities to defend the Federal Government from cyber threats [page 43]. Its goals align with zero trust principles: managing cyber risk, improving cyber protection, and empowering partners to secure cyber space [page 43]. EINSTEIN sensors enable CISA's National Cybersecurity and Communications Integration Center (NCCIC) to defend federal networks and respond to significant incidents at federal agencies [page 43].",
+  "pages": [
+   43
+  ],
+  "cited": true,
+  "seconds": 2.98,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A company should start with a low-risk business process for the first transition to Zero Trust Architecture (ZTA). [page 48]",
+  "pages": [
+   48
+  ],
+  "cited": true,
+  "seconds": 1.19,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "z17",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, there is no information detailing specific items that must be collected before introducing zero trust into an existing network. The document discusses general principles, assumptions, and deployment scenarios but does not list prerequisites for data collection.\n\nI don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.92,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Great Circle distances are scaled up by an 8% uplift factor to account for indirect flight paths and delays. [page 103]",
+  "pages": [
+   103
+  ],
+  "cited": true,
+  "seconds": 1.28,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The recommended multiplier is 1.7. [page 104]",
+  "pages": [
+   104
+  ],
+  "cited": true,
+  "seconds": 1.05,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, the average passenger occupancy is assumed to be **1.5** (which corresponds to an average of 2.5 people per cab, including the driver).\n\n[page 66]",
+  "pages": [
+   66
+  ],
+  "cited": true,
+  "seconds": 1.65,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "An average passenger occupancy of 1.5 is assumed for black cabs, which corresponds to an average of 2.5 people per cab including the driver [page 66].",
+  "pages": [
+   66
+  ],
+  "cited": true,
+  "seconds": 1.47,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The average passenger occupancy of a local bus in London is 20.04 passengers per vehicle, based on data from DfT Bus statistics (Table BUS0304). [page 72]",
+  "pages": [
+   72
+  ],
+  "cited": true,
+  "seconds": 1.72,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The assumed average passenger car weight is 1.250 tonnes [page 86].",
+  "pages": [
+   86
+  ],
+  "cited": true,
+  "seconds": 1.08,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Refrigerated rigid lorries receive a **19.3%** uplift. [page 79]",
+  "pages": [
+   79
+  ],
+  "cited": true,
+  "seconds": 1.25,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A rigid HGV over 17t emits **18%** more CO2 per kilometre when fully laden compared to when it is half-laden.\n\n[page 79]",
+  "pages": [
+   79
+  ],
+  "cited": true,
+  "seconds": 1.6,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The share of bioethanol in the total supply of petrol and bioethanol is 7.62% by unit volume. [page 22]",
+  "pages": [
+   22
+  ],
+  "cited": true,
+  "seconds": 1.54,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Global Warming Potentials (GWP) for the 2023 update primarily come from the **IPCC Fifth Assessment Report (IPCC, 2014)**, with some values for refrigerants not included in that report adopted from the **IPCC Sixth Assessment Report (IPCC, 2023)** [page 44].\n\nThe factors are intended for use with activity data that falls entirely or mostly within the year **2023** [page 15].",
+  "pages": [
+   15,
+   44
+  ],
+  "cited": true,
+  "seconds": 2.94,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The 2023 electricity factors are based on data from **2021**.\n\n[page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.21,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, the UK is a net exporter of electricity to **Ireland**.\n\n[page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.25,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, it is assumed that heating is used **10 hours per day** during the heating season (October to March).\n\n[page 128]",
+  "pages": [
+   128
+  ],
+  "cited": true,
+  "seconds": 1.43,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.85,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Global Warming Potential (GWP) for mixed or blended gases is calculated based on the percentage blend composition of the individual components. For example, the GWP for R404a is calculated by multiplying the GWP of each constituent gas by its percentage in the blend and summing the results (e.g., [3170 x 0.44] + [52 x ...] + [4 x ...]).\n\n[page 44]",
+  "pages": [
+   44
+  ],
+  "cited": true,
+  "seconds": 2.77,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "u16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Streamlined Energy and Carbon Reporting (SECR) came into effect on 1 April 2019 [page 125].",
+  "pages": [
+   125
+  ],
+  "cited": true,
+  "seconds": 1.31,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "n01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.93,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "n02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.83,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "n03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.93,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "n04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.9,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "n05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.91,
+  "cost": 0.0
+ },
+ {
+  "mode": "vector",
+  "id": "n06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.97,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "NIST expects a formal review with input from the AI community no later than 2028. [page 3]",
+  "pages": [
+   3
+  ],
+  "cited": true,
+  "seconds": 1.18,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The first digit represents the generation of the AI Risk Management Framework (AI RMF) and its companion documents, changing only with major revisions. [page 3]",
+  "pages": [
+   3
+  ],
+  "cited": true,
+  "seconds": 1.33,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, the framework is intended to be voluntary. [page 7]",
+  "pages": [
+   7
+  ],
+  "cited": true,
+  "seconds": 0.91,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The provided excerpts do not contain a definition of \"risk.\" They discuss related concepts such as \"risk tolerance,\" \"risk prioritization,\" and \"AI risk\" in specific contexts, but they never explicitly define what risk is.\n\nI don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.84,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document states that risk tolerance is highly contextual and application-specific, meaning there is no single fixed amount of risk allowed; instead, it depends on policies, norms, and use cases. [page 12]",
+  "pages": [
+   12
+  ],
+  "cited": true,
+  "seconds": 1.53,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "If an AI system presents unacceptable negative risk levels where significant negative impacts are imminent or severe harms are actually occurring, development and deployment should cease in a safe manner until risks can be sufficiently managed. [page 13]",
+  "pages": [
+   13
+  ],
+  "cited": true,
+  "seconds": 1.55,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The name for the risk that remains after treatment is **residual risk**.\n\n[page 13]",
+  "pages": [
+   13
+  ],
+  "cited": true,
+  "seconds": 1.0,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Valid & Reliable is the base for all other trustworthiness characteristics. [page 17]",
+  "pages": [
+   17
+  ],
+  "cited": true,
+  "seconds": 0.98,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Explainability answers the question of \"how\" a decision was made in the system. Interpretability answers the question of \"why\" a decision was made by the system and its meaning or context to the user. [page 22]",
+  "pages": [
+   22
+  ],
+  "cited": true,
+  "seconds": 1.61,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "NIST has identified three major categories of AI bias to be considered and managed: systemic, computational, and statistical, and human-cognitive. [page 23]",
+  "pages": [
+   23
+  ],
+  "cited": true,
+  "seconds": 1.26,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Most users begin with the MAP function once a governance structure is in place. [page 26]",
+  "pages": [
+   26
+  ],
+  "cited": true,
+  "seconds": 1.07,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "MANAGE 4.3 requires that incidents and errors be communicated to relevant AI actors, including affected communities, and that processes for tracking them be established. [page 37]",
+  "pages": [
+   37
+  ],
+  "cited": true,
+  "seconds": 1.38,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A **Current Profile** indicates how AI is currently being managed and the related risks in terms of current outcomes, whereas a **Target Profile** indicates the outcomes needed to achieve desired or target AI risk management goals. Comparing these two likely reveals gaps that need to be addressed to meet AI risk management objectives.\n\n[page 38]",
+  "pages": [
+   38
+  ],
+  "cited": true,
+  "seconds": 2.08,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, there is no direct statement confirming that the same people must both test and verify/validate a system. The document states that \"Test, Evaluation, Verification, and Validation (TEVV) tasks are performed throughout the AI lifecycle\" by \"AI actors,\" but it does not explicitly define whether these roles must be held by the same individuals or if they can be separated.\n\nI don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 2.62,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Some AI models used to improve video compression do not require human oversight. [page 45]",
+  "pages": [
+   45
+  ],
+  "cited": true,
+  "seconds": 0.99,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The older guidance does not comprehensively address security concerns related to evasion, model extraction, or membership inference. [page 44]",
+  "pages": [
+   44
+  ],
+  "cited": true,
+  "seconds": 1.16,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "a17",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "AI systems may require more frequent maintenance because they are subject to data, model, or concept drift. [page 43]",
+  "pages": [
+   43
+  ],
+  "cited": true,
+  "seconds": 1.07,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the airport passenger screening model described in the document, the **boarding area** stands for the zone of implicit trust. This is where all individuals (passengers, employees, crew) are considered trusted after passing through the security checkpoint.\n\n[page 14]",
+  "pages": [
+   14
+  ],
+  "cited": true,
+  "seconds": 1.79,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Access to individual enterprise resources is granted on a **per-session basis**. [page 15]",
+  "pages": [
+   15
+  ],
+  "cited": true,
+  "seconds": 0.98,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The **Policy Engine (PE)** makes and logs the ultimate decision to grant or deny access to a resource for a given subject [page 18]. It uses enterprise policy along with input from external sources, such as CDM systems and threat intelligence services, to determine the final authorization [page 18].",
+  "pages": [
+   18
+  ],
+  "cited": true,
+  "seconds": 1.94,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The policy administrator is responsible for establishing or shutting down communication paths between a subject and a resource via commands to relevant PEPs, generating session-specific authentication tokens or credentials, and configuring communication channels between device agents and resource gateways. It also executes decisions made by the policy engine regarding access approval or denial.\n\n[page 18]\n[page 23]\n[page 39]",
+  "pages": [
+   18,
+   23,
+   39
+  ],
+  "cited": true,
+  "seconds": 2.27,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The provided excerpts do not name three specific approaches to a zero trust architecture; they only mention one approach (\"greenfield\" or building from the ground up) on page 45. I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.64,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The primary benefit of the resource portal model is that a software component does not need to be installed on all client devices. [page 25]",
+  "pages": [
+   25
+  ],
+  "cited": true,
+  "seconds": 1.22,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Running applications in sandboxes requires enterprises to maintain these sandboxed applications for all assets, which may not provide full visibility into client assets. Additionally, each sandboxed application must be secured individually, potentially requiring more effort than simply monitoring devices [page 26].",
+  "pages": [
+   26
+  ],
+  "cited": true,
+  "seconds": 1.66,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Criteria-based trust algorithms grant access only if a specific set of qualified attributes are met independently for each resource, whereas score-based trust algorithms compute a confidence level based on data sources and enterprise-configured weights, granting access if the score exceeds a threshold. [page 28]",
+  "pages": [
+   28
+  ],
+  "cited": true,
+  "seconds": 1.77,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the example of the HR department, if access requests suddenly exceed **100** records in a typical workday, a contextual TA may send an alert.\n\n[page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.42,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A MAC address is not sufficient for authentication because it can be spoofed and does not provide the necessary confidence level required for accessing enterprise resources, especially when compared to credentials from nonenterprise-owned devices. [page 17]",
+  "pages": [
+   17
+  ],
+  "cited": true,
+  "seconds": 1.54,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, remote employees do not have to go through the company VPN to use email in the cloud. The document states that enterprise clients can request cloud services directly without needing to traverse enterprise network infrastructure first or use a virtual private network (VPN) [page 31]. Additionally, it mentions that similar to other use cases, parties may access resources without establishing a VPN or similar technology [page 35].",
+  "pages": [
+   31,
+   35
+  ],
+  "cited": true,
+  "seconds": 2.35,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Machine learning techniques can analyze traffic that cannot be decrypted to detect active attackers or possible malware, allowing categorization of traffic as valid or possibly malicious [page 39]. Metadata such as source and destination addresses can also be collected about the connection [page 38].",
+  "pages": [
+   38,
+   39
+  ],
+  "cited": true,
+  "seconds": 1.71,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Proprietary data formats can lead to enterprises being locked into a subset of providers due to interoperability issues. If one provider has a security issue or disruption, the enterprise may not be able to migrate to a new provider without extreme cost or going through a long transition program involving translating policy rules from one proprietary format to another [page 39].",
+  "pages": [
+   39
+  ],
+  "cited": true,
+  "seconds": 2.12,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "TIC 3.0 has been updated to accommodate cloud services and mobile devices [page 42].",
+  "pages": [
+   42
+  ],
+  "cited": true,
+  "seconds": 1.1,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "EINSTEIN is the operational name for NCPS (National Cybersecurity Protection System), an integrated system-of-systems that delivers intrusion detection, advanced analytics, information sharing, and intrusion prevention capabilities to defend the Federal Government from cyber threats. [page 43]",
+  "pages": [
+   43
+  ],
+  "cited": true,
+  "seconds": 1.79,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A company should start with a low-risk business process for the first transition to Zero Trust Architecture (ZTA). [page 48]",
+  "pages": [
+   48
+  ],
+  "cited": true,
+  "seconds": 1.15,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "z17",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document does not specify exactly what must be collected before introducing zero trust into an existing network; it only states that enterprises need information about their applications, services, and workflows to develop a list of candidate business processes and subjects/assets involved in those processes. [page 45]",
+  "pages": [
+   45
+  ],
+  "cited": true,
+  "seconds": 1.79,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Great Circle distances are scaled up by 8% to account for indirect flight paths, delays, and congestion. [page 103]",
+  "pages": [
+   103
+  ],
+  "cited": true,
+  "seconds": 1.28,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document recommends a multiplier of **1.7** to account for non-CO2 climate change effects of aviation, such as water vapour and contrails [page 88]. This aggregate multiplier is used because there is currently no better way to take these additional effects into account [page 104].",
+  "pages": [
+   88,
+   104
+  ],
+  "cited": true,
+  "seconds": 2.08,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, an average of **1.5** passengers (including the driver) is assumed for London taxis/cabs. This figure comes from LTI, 2007, though a more recent source has not yet been identified [page 66]. Additionally, one excerpt mentions an assumed average passenger occupancy of 1.4 for black cabs in a specific calculation context [page 67].",
+  "pages": [
+   66,
+   67
+  ],
+  "cited": true,
+  "seconds": 2.5,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, an average of **1.5** passengers (including the driver) is assumed for black cabs/taxis in real-world London Taxi cycles. This corresponds to an average occupancy of 2.5 people per cab.\n\n[page 66]",
+  "pages": [
+   66
+  ],
+  "cited": true,
+  "seconds": 1.88,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The average passenger occupancy of a local bus in London is 20.04 passengers per km (or an average load factor of 20.04%). [page 72]",
+  "pages": [
+   72
+  ],
+  "cited": true,
+  "seconds": 1.6,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document assumes an average passenger car weight of **1.250 tonnes** when calculating ferry emission factors. [page 86]",
+  "pages": [
+   86
+  ],
+  "cited": true,
+  "seconds": 1.26,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Refrigerated rigid lorries receive a **19.3%** uplift. [page 79]",
+  "pages": [
+   79
+  ],
+  "cited": true,
+  "seconds": 1.2,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A rigid HGV over 17t emits 18% more CO2 per kilometre when fully laden compared to when it is half-laden. [page 79]",
+  "pages": [
+   79
+  ],
+  "cited": true,
+  "seconds": 1.59,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The share of bioethanol in petrol sold in the UK is 7.62% by unit volume. [page 22]",
+  "pages": [
+   22
+  ],
+  "cited": true,
+  "seconds": 1.3,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The global warming potentials in the 2023 update come from the **Fifth Assessment Report (IPCC, 2014)**, with some values for refrigerants not included in that report adopted from the **Sixth Assessment Report (IPCC, 2023)** [page 44]. The factors are intended for use with activity data that falls entirely or mostly within **2023** [page 15].",
+  "pages": [
+   15,
+   44
+  ],
+  "cited": true,
+  "seconds": 2.62,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The data behind the 2023 electricity conversion factors corresponds to the actual year **2021**, as the factors are based on data from two years prior. [page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.55,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The UK sends more electricity than it receives to Ireland. [page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.06,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "10 hours per day are assumed during the heating season (October to March). [page 128]",
+  "pages": [
+   128
+  ],
+  "cited": true,
+  "seconds": 1.19,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Electricity factors for European countries can be found for free from the Association of Issuing Bodies (AIB). [page 114]",
+  "pages": [
+   114
+  ],
+  "cited": true,
+  "seconds": 1.65,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Global Warming Potential (GWP) for a mixed or blended gas is calculated by multiplying the GWP value of each individual component by its percentage blend composition and then summing the results. For example, the GWP for R404a is calculated as [3170 x 0.44] + [4800 x 0.52] + [1300 x 0.04].\n\n[page 44]",
+  "pages": [
+   44
+  ],
+  "cited": true,
+  "seconds": 2.9,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "u16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Streamlined Energy and Carbon Reporting (SECR) came into effect on 1 April 2019 [page 125].",
+  "pages": [
+   125
+  ],
+  "cited": true,
+  "seconds": 1.34,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "n01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.93,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "n02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.86,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "n03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.95,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "n04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.9,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "n05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.86,
+  "cost": 0.0
+ },
+ {
+  "mode": "hybrid",
+  "id": "n06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 0.86,
+  "cost": 0.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "NIST expects to conduct a formal review with input from the AI community no later than 2028. [page 3]",
+  "pages": [
+   3
+  ],
+  "cited": true,
+  "seconds": 1.63,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The first digit represents the generation of the AI Risk Management Framework (AI RMF) and its companion documents, changing only with major revisions. [page 3]",
+  "pages": [
+   3
+  ],
+  "cited": true,
+  "seconds": 1.69,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, the framework is intended to be voluntary. [page 7]",
+  "pages": [
+   7
+  ],
+  "cited": true,
+  "seconds": 1.23,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the context of the AI RMF, risk refers to the composite measure of an event's probability of occurring and the magnitude or degree of the consequences of the corresponding event. [page 9]",
+  "pages": [
+   9
+  ],
+  "cited": true,
+  "seconds": 1.75,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document states that the Framework is intended to be flexible and allows organizations to specify their own risk tolerances, aligning with applicable laws, regulations, and norms. However, it notes that challenges for specifying these tolerances may remain unresolved in some contexts where a framework might not yet be readily applicable.\n\n[page 12]",
+  "pages": [
+   12
+  ],
+  "cited": true,
+  "seconds": 2.38,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, if an AI system presents unacceptable negative risk levels where severe harms are actually occurring, development and deployment should cease in a safe manner until risks can be sufficiently managed. [page 13]",
+  "pages": [
+   13
+  ],
+  "cited": true,
+  "seconds": 1.83,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The name for the risk that remains after treatment is **residual risk**.\n\n[page 13]",
+  "pages": [
+   13
+  ],
+  "cited": true,
+  "seconds": 1.36,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Valid & Reliable is the necessary condition that serves as the base for other trustworthiness characteristics. [page 17]",
+  "pages": [
+   17
+  ],
+  "cited": true,
+  "seconds": 1.44,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Explainability answers the question of \"how\" a decision was made in the system [page 22]. Interpretability answers the question of \"why\" a decision was made by the system and its meaning or context to the user [page 22].",
+  "pages": [
+   22
+  ],
+  "cited": true,
+  "seconds": 2.02,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "NIST has identified three major categories of AI bias to be considered and managed: systemic, computational and statistical, and human-cognitive. [page 23]",
+  "pages": [
+   23
+  ],
+  "cited": true,
+  "seconds": 1.56,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Most users begin with the MAP function once governance is in place. [page 26]",
+  "pages": [
+   26
+  ],
+  "cited": true,
+  "seconds": 1.32,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "MANAGE 4.3 requires that measurable performance improvements or declines based on consultations with relevant AI actors (including affected communities) and field data about context-relevant risks and trustworthiness characteristics are identified and documented. [page 36]",
+  "pages": [
+   36
+  ],
+  "cited": true,
+  "seconds": 2.05,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A **Current Profile** indicates how AI is currently being managed and the related risks in terms of current outcomes, whereas a **Target Profile** indicates the outcomes needed to achieve desired or target AI risk management goals. Comparing these two likely reveals gaps that need to be addressed to meet AI risk management objectives.\n\n[page 38]",
+  "pages": [
+   38
+  ],
+  "cited": true,
+  "seconds": 2.46,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, the document states that as a best practice, AI actors building and using models should be separated from those verifying and validating them. [page 5]",
+  "pages": [
+   5
+  ],
+  "cited": true,
+  "seconds": 1.58,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Some AI systems, such as models used to improve video compression, may not require human oversight. [page 45]",
+  "pages": [
+   45
+  ],
+  "cited": true,
+  "seconds": 1.39,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The older guidance does not comprehensively address security concerns related to evasion, model extraction, or membership inference. [page 44]",
+  "pages": [
+   44
+  ],
+  "cited": true,
+  "seconds": 1.43,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "a17",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "AI systems may require more frequent maintenance because they are subject to data, model, or concept drift. [page 43]",
+  "pages": [
+   43
+  ],
+  "cited": true,
+  "seconds": 1.42,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the airport passenger screening model, the **boarding area** stands for the zone of implicit trust.\n\n[page 14]",
+  "pages": [
+   14
+  ],
+  "cited": true,
+  "seconds": 1.5,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Access is granted on a per-session basis, but the duration can vary based on specific criteria and confidence levels calculated by a score-based Trust Authority (TA). Access may be granted for only \"sometimes recently\" for a particular transaction. [page 15] [page 28]",
+  "pages": [
+   15,
+   28
+  ],
+  "cited": true,
+  "seconds": 2.11,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Policy Engine (PE) is responsible for the ultimate decision to grant access to a resource for a given subject [page 18].",
+  "pages": [
+   18
+  ],
+  "cited": true,
+  "seconds": 1.53,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The policy administrator (PA) is responsible for establishing and/or shutting down the communication path between a subject and a resource via commands to relevant Policy Enforcement Points (PEPs). It generates session-specific authentication tokens or credentials used by clients to access enterprise resources. The PA relies on the decision of the Policy Engine (PE) to allow or deny a session, forwards authorization requests to the PE for evaluation, and configures communication channels between device agents and resource gateways if the request is authorized [page 18].",
+  "pages": [
+   18
+  ],
+  "cited": true,
+  "seconds": 3.11,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, the three approaches to a zero trust architecture are:\n\n1.  **ZTA Using Enhanced Identity Governance** [page 7]\n2.  **ZTA Using Micro-Segmentation** [page 7]\n3.  **ZTA Using Network Infrastructure and Software Defined Perimeters** [page 7]",
+  "pages": [
+   7
+  ],
+  "cited": true,
+  "seconds": 3.08,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The primary benefit of the resource portal model is that a software component does not need to be installed on all client devices. [page 25]",
+  "pages": [
+   25
+  ],
+  "cited": true,
+  "seconds": 2.09,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Running applications in sandboxes requires enterprises to maintain these sandboxed applications for all assets, which may not provide full visibility into client assets. Additionally, ensuring each sandboxed application is secure may require more effort than simply monitoring devices. [page 26]",
+  "pages": [
+   26
+  ],
+  "cited": true,
+  "seconds": 2.68,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Criteria-based trust algorithms grant access only if a set of qualified attributes are met for every resource, whereas score-based trust algorithms compute a confidence level based on data source values and enterprise-configured weights, granting access if the score exceeds a configured threshold. [page 28]",
+  "pages": [
+   28
+  ],
+  "cited": true,
+  "seconds": 2.65,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "In the example of the HR department, suddenly exceeding **100** employee records in a typical workday would trigger an alert.\n\n[page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.92,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A MAC address is not sufficient because it can be spoofed, meaning it cannot be authenticated reliably on its own. [page 30]",
+  "pages": [
+   30
+  ],
+  "cited": true,
+  "seconds": 1.49,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "No, remote employees do not need to traverse the enterprise network or use a VPN to access cloud services like email; they can request cloud services directly. [page 31]",
+  "pages": [
+   31
+  ],
+  "cited": true,
+  "seconds": 2.39,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Machine learning techniques can analyze traffic that cannot be decrypted to detect active attackers or possible malware, allowing the enterprise to categorize traffic as valid or possibly malicious [page 39]. Additionally, metadata such as source and destination addresses can be collected about encrypted traffic [page 38].",
+  "pages": [
+   38,
+   39
+  ],
+  "cited": true,
+  "seconds": 2.42,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Proprietary data formats can lock an enterprise into a subset of providers due to interoperability issues. If one provider has a security issue or disruption, the enterprise may not be able to migrate to a new provider without extreme cost (such as replacing several assets) or going through a long transition program involving translating policy rules from one proprietary format to another.\n\n[page 39]",
+  "pages": [
+   39
+  ],
+  "cited": true,
+  "seconds": 2.77,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "TIC 3.0 has been updated to accommodate cloud services and mobile devices [page 42].",
+  "pages": [
+   42
+  ],
+  "cited": true,
+  "seconds": 1.83,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "EINSTEIN (NCPS – National Cybersecurity Protection System) is an integrated system-of-systems that delivers intrusion detection, advanced analytics, information sharing, and intrusion prevention capabilities to defend the Federal Government from cyber threats. [page 43] Its goals align with zero trust to manage cyber risk, improve cyber protection, and empower partners to secure cyber space. [page 43] EINSTEIN sensors enable CISA's National Cybersecurity and Communications Integration Center (NCCIC) to defend federal networks and respond to significant incidents at federal agencies. [page 43]",
+  "pages": [
+   43
+  ],
+  "cited": true,
+  "seconds": 3.61,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A company should start with a low-risk business process. [page 48]",
+  "pages": [
+   48
+  ],
+  "cited": true,
+  "seconds": 1.21,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "z17",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document does not specify exactly what must be collected before introducing zero trust into an existing network; it only states that the enterprise needs information about its business processes and subjects/assets involved in those processes. [page 45]",
+  "pages": [
+   45
+  ],
+  "cited": true,
+  "seconds": 1.88,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 0.75
+ },
+ {
+  "mode": "rerank",
+  "id": "u01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Great Circle distances are scaled up by an **8%** factor to account for indirect flight paths, circling, and delays.\n\n[page 103]",
+  "pages": [
+   103
+  ],
+  "cited": true,
+  "seconds": 2.46,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The multiplier that accounts for non-CO2 climate change effects is 1.7 [page 88].",
+  "pages": [
+   88
+  ],
+  "cited": true,
+  "seconds": 1.73,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, an average passenger occupancy of **1.5** (which corresponds to an average of **2.5 people per cab**, including the driver) is assumed for London Taxi cycles. [page 66]",
+  "pages": [
+   66
+  ],
+  "cited": true,
+  "seconds": 2.01,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, an average passenger occupancy of **1.5** (which corresponds to an average of 2.5 people per cab, including the driver) is assumed for London Taxi cycles and black cabs. This figure was sourced from LTI in 2007, though a more recent source has not yet been identified [page 66].\n\nNote: One excerpt mentions a factor of **1.4** used to reflect real-world driving conditions compared to type-approval figures for taxis [page 67], but the primary assumption cited for black cabs specifically is 1.5.",
+  "pages": [
+   66,
+   67
+  ],
+  "cited": true,
+  "seconds": 3.77,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The average passenger occupancy of a local London bus is 20.04. [page 72]",
+  "pages": [
+   72
+  ],
+  "cited": true,
+  "seconds": 2.33,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document states that the average passenger car weight is assumed to be 1.250 tonnes [page 86].",
+  "pages": [
+   86
+  ],
+  "cited": true,
+  "seconds": 1.58,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u07",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Refrigerated rigid lorries receive a **19.3%** uplift. [page 79]",
+  "pages": [
+   79
+  ],
+  "cited": true,
+  "seconds": 1.52,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u08",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "A rigid HGV over 17t emits 18% more CO2 per kilometre when fully laden compared to when it is half full. [page 79]",
+  "pages": [
+   79
+  ],
+  "cited": true,
+  "seconds": 2.1,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u09",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The share of petrol sold in the UK that is bioethanol, by unit volume, is 7.62%. [page 22]",
+  "pages": [
+   22
+  ],
+  "cited": true,
+  "seconds": 1.93,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u10",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The global warming potentials (GWPs) for the 2023 update come from the **IPCC Fifth Assessment Report (AR5)** and cover a **100-year period**.\n\n[page 16]\n[page 28]\n[page 44]",
+  "pages": [
+   16,
+   28,
+   44
+  ],
+  "cited": true,
+  "seconds": 2.97,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u11",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The data behind the 2023 electricity factors is from the year 2021. [page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.79,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u12",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The UK is a net exporter of electricity to Ireland. [page 29]",
+  "pages": [
+   29
+  ],
+  "cited": true,
+  "seconds": 1.39,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u13",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Based on the provided excerpts, **10 hours** per day are assumed for heating during the heating season (October to March).\n\n[page 128]",
+  "pages": [
+   128
+  ],
+  "cited": true,
+  "seconds": 1.84,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u14",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "Electricity factors for European countries can be found for free from the Association of Issuing Bodies (AIB). [page 114]",
+  "pages": [
+   114
+  ],
+  "cited": true,
+  "seconds": 1.58,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u15",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Global Warming Potential (GWP) for mixed or blended gases is calculated based on the percentage blend composition of the individual components. For example, the GWP for R404a is calculated by multiplying the GWP of each constituent gas by its percentage in the blend and summing the results (e.g., [3170 x 0.44] + ...).\n\n[page 44]",
+  "pages": [
+   44
+  ],
+  "cited": true,
+  "seconds": 3.36,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "u16",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The Streamlined Energy and Carbon Reporting (SECR) came into effect on 1 April 2019 [page 125].",
+  "pages": [
+   125
+  ],
+  "cited": true,
+  "seconds": 1.73,
+  "cost": 0.0,
+  "judge": "granite4.1:8b",
+  "judge_cost": 0.0,
+  "faithfulness": 1.0
+ },
+ {
+  "mode": "rerank",
+  "id": "n01",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "The document states that the publication is available free of charge, but it does not mention the cost of any certificates for following the framework. I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.78,
+  "cost": 0.0
+ },
+ {
+  "mode": "rerank",
+  "id": "n02",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.15,
+  "cost": 0.0
+ },
+ {
+  "mode": "rerank",
+  "id": "n03",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.4,
+  "cost": 0.0
+ },
+ {
+  "mode": "rerank",
+  "id": "n04",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.51,
+  "cost": 0.0
+ },
+ {
+  "mode": "rerank",
+  "id": "n05",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.87,
+  "cost": 0.0
+ },
+ {
+  "mode": "rerank",
+  "id": "n06",
+  "model": "qwen3.5:4b",
+  "setting": [
+   500,
+   100,
+   8
+  ],
+  "answer": "I don't have enough information in the document to answer that.",
+  "pages": [],
+  "cited": false,
+  "seconds": 1.64,
+  "cost": 0.0
+ }
+]
