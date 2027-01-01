@@ -292,6 +292,21 @@ def test_the_judge_is_checked_with_right_and_wrong_answers(small_evaluation, mon
     assert "accepts 1 of 1 right answers and rejects 0 of 1 wrong ones" in answers.judge_quality(rows, rows[0]["judge"])
 
 
+def test_the_published_table_can_be_repeated_without_own_answers(tmp_path, monkeypatch, capsys):
+    """On a fresh clone there are only the published answers, and they must survive the command."""
+    monkeypatch.setattr(answers, "ANSWERS", tmp_path / "none.jsonl")
+    before = answers.PUBLISHED.read_bytes()
+    assert answers.main(["table"]) == 0
+    assert answers.PUBLISHED.read_bytes() == before
+    readme = (public.FOLDER.parent / "README.md").read_text(encoding="utf-8")
+    table = [line for line in capsys.readouterr().out.splitlines() if line.startswith(("| vector", "| hybrid", "| rerank"))]
+    assert len(table) == 3
+    for line in table:
+        name, facts, pages, _, refused, seconds, _ = (cell.strip() for cell in line.strip("|").split("|"))
+        (row,) = [row for row in readme.splitlines() if f"`{name}`" in row and refused in row and row.startswith("|")]
+        assert [cell.strip(" *") for cell in row.strip("|").split("|")][1:5] == [facts, pages, refused, seconds]
+
+
 def test_a_judge_without_a_verdict_gets_no_credit():
     rows = [{"judge": "j", "right": right, "score": None} for right in (True, False)]
     assert "accepts 0 of 1 right answers and rejects 0 of 1 wrong ones" in answers.judge_quality(rows, "j")

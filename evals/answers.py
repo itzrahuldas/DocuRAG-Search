@@ -284,7 +284,15 @@ def ragas_faithfulness(model: str, budget: Budget):
     return faithfulness
 
 
+def publish() -> None:
+    """Save the answers without the passages. Without answers of your own, the published ones stay as they are."""
+    if rows := read_answers():
+        rows = [{key: value for key, value in row.items() if key != "context"} for row in rows]
+        PUBLISHED.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
 def table() -> str:
+    answers = read_answers() or json.loads(PUBLISHED.read_text(encoding="utf-8"))
     questions = {question["id"]: question for question in read_questions()}
     lines = [
         "| Search | Right facts | Names a right page | Faithful | Admits it doesn't know | Median time | Cost per 1,000 |",
@@ -292,7 +300,7 @@ def table() -> str:
     ]
     notes = []
     for mode in MODES:
-        rows = [row for row in read_answers() if row["mode"] == mode]
+        rows = [row for row in answers if row["mode"] == mode]
         known = [row for row in rows if row["id"] in questions]
         unknown = [row for row in rows if row["id"] not in questions]
         if not known or not unknown:
@@ -311,7 +319,7 @@ def table() -> str:
         wrongly = sum(is_refusal(row["answer"]) for row in known)
         lost = sum("error" in row for row in rows)
         notes.append(f"{mode}: {wrongly} refusals although the document has the answer, {lost} lost answers")
-    judges = {row["judge"] for row in read_answers() if "judge" in row}
+    judges = {row["judge"] for row in answers if "judge" in row}
     if judges:
         notes.append(f"Faithfulness was judged by {', '.join(sorted(judges))}. Refusals are not judged.")
     return "\n".join([*lines, "", *notes])
@@ -324,8 +332,7 @@ def main(arguments: list[str] | None = None) -> int:
     parser.add_argument("--search", choices=MODES, help="judge only the answers of this search")
     options = parser.parse_args(arguments)
     if options.command == "table":
-        rows = [{key: value for key, value in row.items() if key != "context"} for row in read_answers()]
-        PUBLISHED.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        publish()
         print(table())
         return 0
     model = models.chat_model_name() if options.command == "run" else judge_model()
