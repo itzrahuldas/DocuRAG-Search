@@ -3,7 +3,7 @@
     python -m evals.answers run --limit 1.50      ask, save evals/results/answers.jsonl
     python -m evals.answers check-judge           can the judge tell right answers from wrong ones?
     python -m evals.answers judge --limit 2.00    score faithfulness with RAGAS (pip install -r requirements-eval.txt)
-    python -m evals.answers table                 print the comparison
+    python -m evals.answers table                 print the comparison, save the answers without the passages
 
 With CHAT_PROVIDER=ollama everything runs on this computer and costs nothing. For Groq, name a limit. The
 limit is in US dollars and counts everything that is saved in answers.jsonl, also from earlier runs. Every
@@ -29,6 +29,7 @@ from src.ingestion import process_uploaded_pdf, read_pages
 from src.search import MODES, DocumentIndex
 
 ANSWERS = FOLDER / "results" / "answers.jsonl"
+PUBLISHED = FOLDER / "results" / "answers.json"
 JUDGE_CHECK = FOLDER / "results" / "judge_check.json"
 PRICES = {  # US dollars per million tokens, input and output, from https://console.groq.com/docs/models (30 December 2026)
     "openai/gpt-oss-120b": (0.33, 0.71),
@@ -173,7 +174,7 @@ def run(limit: float) -> None:
         print(f"{mode}: done, ${budget.spent:.3f} spent so far", flush=True)
 
 
-def judge(limit: float) -> None:
+def judge(limit: float, searches: tuple[str, ...] = MODES) -> None:
     """RAGAS splits each answer into single statements and asks whether the passages support them."""
     model = judge_model()
     cost(model, 0, 0)
@@ -185,7 +186,9 @@ def judge(limit: float) -> None:
     async def judge_all() -> None:
         failed = []
         for row in rows:
-            if row["id"] not in questions or "judge" in row or not row["answer"] or is_refusal(row["answer"]):
+            if row["mode"] not in searches or row["id"] not in questions or "judge" in row:
+                continue
+            if not row["answer"] or is_refusal(row["answer"]):
                 continue
             before = budget.spent
             try:
@@ -311,8 +314,11 @@ def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["run", "check-judge", "judge", "table"])
     parser.add_argument("--limit", type=float, help="the most that all runs together may cost, in US dollars")
+    parser.add_argument("--search", choices=MODES, help="judge only the answers of this search")
     options = parser.parse_args(arguments)
     if options.command == "table":
+        rows = [{key: value for key, value in row.items() if key != "context"} for row in read_answers()]
+        PUBLISHED.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(table())
         return 0
     model = models.chat_model_name() if options.command == "run" else judge_model()
@@ -321,7 +327,10 @@ def main(arguments: list[str] | None = None) -> int:
     if not is_local(model) and (problem := models.setup_problem()):
         raise SystemExit(problem)
     limit = math.inf if options.limit is None else options.limit
-    {"run": run, "check-judge": check_judge, "judge": judge}[options.command](limit)
+    if options.command == "judge":
+        judge(limit, (options.search,) if options.search else MODES)
+    else:
+        {"run": run, "check-judge": check_judge}[options.command](limit)
     return 0
 
 

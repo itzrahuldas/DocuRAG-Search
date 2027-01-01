@@ -253,6 +253,8 @@ def test_judging_skips_refusals_and_survives_an_error(small_evaluation, monkeypa
         return faithfulness
 
     monkeypatch.setattr(answers, "ragas_faithfulness", fake_ragas)
+    answers.judge(limit=1, searches=("rerank",))
+    assert not seen  # there are only answers of the two other searches
     answers.judge(limit=1)
     answers.judge(limit=1)  # nothing is judged twice
     rows = answers.read_answers()
