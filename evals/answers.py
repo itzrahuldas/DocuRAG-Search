@@ -6,8 +6,8 @@
     python -m evals.answers table                 print the comparison, save the answers without the passages
 
 With CHAT_PROVIDER=ollama everything runs on this computer and costs nothing. For Groq, name a limit. The
-limit is in US dollars and counts everything that is saved in answers.jsonl, also from earlier runs. Every
-answer is saved at once, so a stopped run continues where it ended.
+limit is in US dollars and counts everything that is saved in answers.jsonl, also from earlier runs (only
+check-judge counts for itself). Everything is saved at once, so a stopped run continues where it ended.
 """
 
 import argparse
@@ -52,8 +52,8 @@ def cost(model: str, tokens_in: int, tokens_out: int) -> float:
 
 
 def is_local(model: str) -> bool:
-    """Names of Ollama models hold a colon, names of Groq models don't."""
-    return ":" in model
+    """Names of Ollama models hold a colon (write mistral:latest, not mistral), names of Groq models don't."""
+    return ":" in model and not model.endswith("cloud")
 
 
 class Budget:
@@ -179,6 +179,8 @@ def judge(limit: float, searches: tuple[str, ...] = MODES) -> None:
     model = judge_model()
     cost(model, 0, 0)
     rows = read_answers()
+    if any(row.get("judge", model) != model for row in rows):
+        raise SystemExit(f"{ANSWERS.name} holds scores of another judge. Scores of two judges can't be compared.")
     budget = Budget(limit, spent_so_far(rows))
     faithfulness = ragas_faithfulness(model, budget)
     questions = {question["id"]: question["question"] for question in read_questions()}
@@ -213,6 +215,7 @@ def judge(limit: float, searches: tuple[str, ...] = MODES) -> None:
 def check_judge(limit: float) -> None:
     """Give the judge 20 right and 20 plausible but wrong answers, with the pages that decide it."""
     model = judge_model()
+    cost(model, 0, 0)
     rows = json.loads(JUDGE_CHECK.read_text(encoding="utf-8")) if JUDGE_CHECK.exists() else []
     done = {(row["id"], row["right"]) for row in rows if row["judge"] == model}
     faithfulness = ragas_faithfulness(model, Budget(limit, 0.0))
@@ -235,11 +238,13 @@ def check_judge(limit: float) -> None:
 
 
 def judge_quality(rows: list[dict], model: str) -> str:
-    def scores(right: bool) -> list[float]:
-        return [row["score"] or 0 for row in rows if row["judge"] == model and row["right"] is right]
+    """An answer without a score counts as neither accepted nor rejected."""
 
-    accepted = sum(score >= 0.5 for score in scores(True))
-    rejected = sum(score < 0.5 for score in scores(False))
+    def scores(right: bool) -> list[float | None]:
+        return [row["score"] for row in rows if row["judge"] == model and row["right"] is right]
+
+    accepted = sum(score is not None and score >= 0.5 for score in scores(True))
+    rejected = sum(score is not None and score < 0.5 for score in scores(False))
     return (
         f"{model} accepts {accepted} of {len(scores(True))} right answers "
         f"and rejects {rejected} of {len(scores(False))} wrong ones."
@@ -257,9 +262,11 @@ def ragas_faithfulness(model: str, budget: Budget):
     from ragas.llms import llm_factory
     from ragas.metrics.collections import Faithfulness
 
-    local = {"api_key": "not needed", "base_url": "http://localhost:11434/v1", "timeout": 300}
-    groq_cloud = {"api_key": os.getenv("GROQ_API_KEY"), "base_url": "https://api.groq.com/openai/v1", "max_retries": 5}
-    client = AsyncOpenAI(**(local if is_local(model) else groq_cloud))
+    if is_local(model):
+        client = AsyncOpenAI(api_key="not needed", base_url="http://localhost:11434/v1", timeout=300)
+    else:
+        groq_key = os.environ["GROQ_API_KEY"]  # without it, this client would send a key for OpenAI to Groq
+        client = AsyncOpenAI(api_key=groq_key, base_url="https://api.groq.com/openai/v1", max_retries=5)
     create = client.chat.completions.create
 
     async def metered_create(*args, **kwargs):
@@ -324,8 +331,8 @@ def main(arguments: list[str] | None = None) -> int:
     model = models.chat_model_name() if options.command == "run" else judge_model()
     if options.limit is None and not is_local(model):
         parser.error("name a spending limit, for example --limit 1.50")
-    if not is_local(model) and (problem := models.setup_problem()):
-        raise SystemExit(problem)
+    if not is_local(model) and not models.has_groq_key():
+        raise SystemExit(f"{model} runs at Groq, but GROQ_API_KEY is not set.")
     limit = math.inf if options.limit is None else options.limit
     if options.command == "judge":
         judge(limit, (options.search,) if options.search else MODES)

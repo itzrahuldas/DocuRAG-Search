@@ -262,6 +262,9 @@ def test_judging_skips_refusals_and_survives_an_error(small_evaluation, monkeypa
     assert rows[0]["judge_error"] == "RuntimeError" and rows[2]["judge_cost"] == pytest.approx(0.001)
     assert all("Page 1" in "".join(passages) and "Page 2" in "".join(passages) for passages in seen)
     assert "1.00 (1 judged)" in answers.table()
+    monkeypatch.setenv("JUDGE_MODEL", "other:1b")
+    with pytest.raises(SystemExit, match="another judge"):
+        answers.judge(limit=1)
 
 
 def test_the_judge_is_checked_with_right_and_wrong_answers(small_evaluation, monkeypatch, tmp_path):
@@ -287,6 +290,19 @@ def test_the_judge_is_checked_with_right_and_wrong_answers(small_evaluation, mon
     assert seen == ["24 days.", "30 days."]
     rows = json.loads((tmp_path / "check.json").read_text(encoding="utf-8"))
     assert "accepts 1 of 1 right answers and rejects 0 of 1 wrong ones" in answers.judge_quality(rows, rows[0]["judge"])
+
+
+def test_a_judge_without_a_verdict_gets_no_credit():
+    rows = [{"judge": "j", "right": right, "score": None} for right in (True, False)]
+    assert "accepts 0 of 1 right answers and rejects 0 of 1 wrong ones" in answers.judge_quality(rows, "j")
+
+
+def test_a_judge_at_groq_needs_a_groq_key(monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    monkeypatch.setenv("JUDGE_MODEL", "openai/gpt-oss-20b")
+    monkeypatch.setenv("OPENAI_API_KEY", "for another company")
+    with pytest.raises(SystemExit, match="GROQ_API_KEY"):
+        answers.main(["judge", "--limit", "1"])
 
 
 def test_every_wrong_answer_is_really_wrong():
