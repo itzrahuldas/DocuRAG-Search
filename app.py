@@ -63,8 +63,7 @@ def main() -> None:
         elif not uploaded_file and st.session_state.file_id:
             st.session_state.update(index=None, file_id=None, messages=[])
         st.caption("Your document stays in this session's memory. It is gone when you close the page.")
-        where = "runs on this computer" if models.provider() == "ollama" else "runs at Groq"
-        st.caption(f"Model: {models.chat_model_name()}, {where}. Search: {models.search_mode()}.")
+        st.caption(f"Model: {models.chat_model_name()}, {models.where_it_runs()}. Search: {models.search_mode()}.")
 
     if not st.session_state.index:
         st.info("Upload a PDF in the sidebar to start.")

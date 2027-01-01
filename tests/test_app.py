@@ -122,5 +122,11 @@ def test_the_app_starts_without_a_key_when_the_model_is_local(monkeypatch):
     assert not app.error and any("runs on this computer" in caption.value for caption in app.caption)
 
 
+def test_the_app_says_when_ollama_is_on_another_computer(monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    monkeypatch.setenv("OLLAMA_HOST", "http://10.1.2.3:11434")
+    assert any("runs on 10.1.2.3" in caption.value for caption in open_app().caption)
+
+
 def test_a_missing_key_is_explained(handbook):
     assert "GROQ_API_KEY" in open_app().error[0].value

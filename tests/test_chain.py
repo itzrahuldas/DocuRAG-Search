@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import groq
 import httpx
 import ollama
@@ -186,6 +188,27 @@ def test_a_local_model_needs_no_key(monkeypatch):
     assert models.get_chat_model().model == "gemma4:e2b"
 
 
+@pytest.mark.parametrize("address", ["", "127.0.0.1", "localhost:11434", "http://0.0.0.0:11434", ":11434"])
+def test_an_ollama_on_this_computer_is_recognised(monkeypatch, address):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    monkeypatch.setenv("OLLAMA_HOST", address)
+    assert models.where_it_runs() == "runs on this computer"
+
+
+@pytest.mark.parametrize("name", ["gpt-oss:120b-cloud", "some-model:cloud"])
+def test_cloud_models_of_ollama_are_refused(monkeypatch, name):
+    monkeypatch.setenv("CHAT_PROVIDER", "ollama")
+    monkeypatch.setenv("OLLAMA_MODEL", name)
+    with pytest.raises(models.MissingKey, match="Ollama's servers"):
+        models.get_chat_model()
+
+
+def test_the_example_file_switches_with_one_line():
+    """If a name appears twice in .env, the last one wins, so a second line would undo the choice."""
+    lines = (Path(__file__).parents[1] / ".env.example").read_text(encoding="utf-8").splitlines()
+    assert sum("CHAT_PROVIDER=" in line for line in lines) == 1
+
+
 def test_an_unknown_provider_is_explained(monkeypatch):
     monkeypatch.setenv("CHAT_PROVIDER", "magic")
     with pytest.raises(ValueError, match="groq, ollama"):
@@ -196,6 +219,7 @@ def test_an_unknown_provider_is_explained(monkeypatch):
     ("error", "part"),
     [
         (ConnectionError("Failed to connect to Ollama"), "ollama serve"),
+        (httpx.ConnectError("connection refused"), "ollama serve"),
         (ollama.ResponseError("model not found", 404), "ollama pull qwen3.5:4b"),
         (httpx.ReadTimeout("slow"), "did not answer"),
     ],

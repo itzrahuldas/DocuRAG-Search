@@ -3,6 +3,7 @@
 import os
 from functools import lru_cache
 from threading import Lock
+from urllib.parse import urlsplit
 
 import groq
 import httpx
@@ -37,14 +38,14 @@ class SearchModelMissing(RuntimeError):
         super().__init__("A search model could not be loaded. The first use needs the internet. Try again.")
 
 
-# Everything that can go wrong between this app and the language model. Ollama's client raises ConnectionError.
+# Everything that can go wrong between this app and the language model
 MODEL_ERRORS = (NoAnswer, groq.GroqError, ollama.ResponseError, httpx.HTTPError, ConnectionError)
 
 
 def explain(error: Exception) -> str:
     """A message for the user. The original one can hold details of the Groq account."""
     if provider() == "ollama":
-        if isinstance(error, ConnectionError):
+        if isinstance(error, (ConnectionError, httpx.ConnectError)):
             return "Ollama is not running. Start it with: ollama serve"
         if isinstance(error, ollama.ResponseError) and error.status_code == 404:
             return f"Ollama does not have this model yet. Get it with: ollama pull {chat_model_name()}"
@@ -75,10 +76,25 @@ def search_mode() -> str:
     return mode
 
 
+def has_groq_key() -> bool:
+    return os.getenv("GROQ_API_KEY", "") not in ("", "your_groq_api_key_here")
+
+
 def setup_problem() -> str | None:
-    if provider() == "groq" and os.getenv("GROQ_API_KEY", "") in ("", "your_groq_api_key_here"):
+    if provider() == "groq" and not has_groq_key():
         return "GROQ_API_KEY is not set. Copy .env.example to .env and add your key, or set CHAT_PROVIDER=ollama."
+    if provider() == "ollama" and chat_model_name().endswith("cloud"):
+        return "This model runs on Ollama's servers, not on your computer. Choose another one in OLLAMA_MODEL."
     return None
+
+
+def where_it_runs() -> str:
+    """Shown in the chat, because it decides which documents people can upload."""
+    if provider() == "groq":
+        return "runs at Groq"
+    address = os.getenv("OLLAMA_HOST", "")
+    host = urlsplit(address if "//" in address else f"//{address}").hostname
+    return "runs on this computer" if host in (None, "localhost", "127.0.0.1", "::1", "0.0.0.0") else f"runs on {host}"
 
 
 def get_chat_model(timeout: float = 20, max_retries: int = 1):

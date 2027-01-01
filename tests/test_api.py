@@ -102,7 +102,7 @@ def test_a_stopped_ollama_is_a_502_with_advice(client, model, handbook, monkeypa
     monkeypatch.setenv("CHAT_PROVIDER", "ollama")
 
     def fail(messages):
-        raise ConnectionError("Failed to connect")
+        raise httpx.ConnectError("connection refused")
 
     model.invoke = fail
     path = f"/documents/{upload(client, handbook).json()['document_id']}/questions"
